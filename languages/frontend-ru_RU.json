@@ -1,0 +1,13 @@
+{
+  "Name": "Имя",
+  "Email": "Электронная почта",
+  "Phone": "Телефон",
+  "Project location": "Место выполнения проекта",
+  "How can we help?": "Чем мы можем помочь?",
+  "Send enquiry": "Отправить запрос",
+  "Thank you. Your enquiry has been sent.": "Спасибо. Ваш запрос отправлен.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "К сожалению, не удалось отправить запрос. Проверьте поля и попробуйте снова.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Мы используем ваши данные для ответа на запрос. Ознакомьтесь с нашей %s.",
+  "privacy policy": "политикой конфиденциальности",
+  "Too many enquiries have been sent. Please try again later.": "Отправлено слишком много запросов. Попробуйте позже."
+}

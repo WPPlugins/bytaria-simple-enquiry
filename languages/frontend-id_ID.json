@@ -1,0 +1,13 @@
+{
+  "Name": "Nama",
+  "Email": "Email",
+  "Phone": "Telepon",
+  "Project location": "Lokasi proyek",
+  "How can we help?": "Ada yang bisa kami bantu?",
+  "Send enquiry": "Kirim pertanyaan",
+  "Thank you. Your enquiry has been sent.": "Terima kasih. Pertanyaan Anda telah dikirim.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Maaf, pertanyaan Anda tidak dapat dikirim. Periksa kolom dan coba lagi.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Data Anda akan digunakan untuk menjawab pertanyaan Anda. Baca %s kami.",
+  "privacy policy": "kebijakan privasi",
+  "Too many enquiries have been sent. Please try again later.": "Terlalu banyak pertanyaan telah dikirim. Silakan coba lagi nanti."
+}

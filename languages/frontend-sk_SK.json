@@ -1,0 +1,13 @@
+{
+  "Name": "Meno",
+  "Email": "E-mail",
+  "Phone": "Telefón",
+  "Project location": "Miesto projektu",
+  "How can we help?": "Ako vám môžeme pomôcť?",
+  "Send enquiry": "Odoslať dopyt",
+  "Thank you. Your enquiry has been sent.": "Ďakujeme. Váš dopyt bol odoslaný.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Dopyt sa nepodarilo odoslať. Skontrolujte polia a skúste to znova.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Vaše údaje použijeme na odpoveď na dopyt. Prečítajte si naše %s.",
+  "privacy policy": "zásady ochrany osobných údajov",
+  "Too many enquiries have been sent. Please try again later.": "Bolo odoslaných príliš veľa dopytov. Skúste to znova neskôr."
+}

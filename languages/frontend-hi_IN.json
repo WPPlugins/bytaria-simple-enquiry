@@ -1,0 +1,13 @@
+{
+  "Name": "नाम",
+  "Email": "ईमेल",
+  "Phone": "फ़ोन",
+  "Project location": "परियोजना का स्थान",
+  "How can we help?": "हम आपकी कैसे सहायता कर सकते हैं?",
+  "Send enquiry": "पूछताछ भेजें",
+  "Thank you. Your enquiry has been sent.": "धन्यवाद। आपकी पूछताछ भेज दी गई है।",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "क्षमा करें, आपकी पूछताछ नहीं भेजी जा सकी। फ़ील्ड जाँचें और फिर प्रयास करें।",
+  "Your details will be used to respond to your enquiry. Read our %s.": "आपकी पूछताछ का उत्तर देने के लिए आपके विवरण का उपयोग किया जाएगा। हमारी %s पढ़ें।",
+  "privacy policy": "गोपनीयता नीति",
+  "Too many enquiries have been sent. Please try again later.": "बहुत अधिक पूछताछ भेजी गई हैं। कृपया बाद में फिर प्रयास करें।"
+}

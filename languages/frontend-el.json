@@ -1,0 +1,13 @@
+{
+  "Name": "Όνομα",
+  "Email": "Email",
+  "Phone": "Τηλέφωνο",
+  "Project location": "Τοποθεσία έργου",
+  "How can we help?": "Πώς μπορούμε να βοηθήσουμε;",
+  "Send enquiry": "Αποστολή αιτήματος",
+  "Thank you. Your enquiry has been sent.": "Ευχαριστούμε. Το αίτημά σας στάλθηκε.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Δυστυχώς, το αίτημά σας δεν στάλθηκε. Ελέγξτε τα πεδία και δοκιμάστε ξανά.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Τα στοιχεία σας θα χρησιμοποιηθούν για να απαντήσουμε στο αίτημά σας. Διαβάστε την %s.",
+  "privacy policy": "πολιτική απορρήτου μας",
+  "Too many enquiries have been sent. Please try again later.": "Έχουν σταλεί πάρα πολλά αιτήματα. Δοκιμάστε ξανά αργότερα."
+}

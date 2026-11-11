@@ -1,0 +1,175 @@
+Bytaria Simple Enquiry translations for ro_RO.
+Copyright (C) 2026 Bytaria.
+Distributed under GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bytaria Simple Enquiry 0.2.12\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-03 19:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ro_RO\n"
+"Language-Team: ro_RO <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : "
+"2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Project location"
+msgstr "Locația proiectului"
+
+msgid "How can we help?"
+msgstr "Cu ce vă putem ajuta?"
+
+msgid "Send enquiry"
+msgstr "Trimite solicitarea"
+
+msgid "Thank you. Your enquiry has been sent."
+msgstr "Vă mulțumim. Solicitarea dumneavoastră a fost trimisă."
+
+msgid "Sorry, your enquiry could not be sent. Please check the fields and try again."
+msgstr ""
+"Ne pare rău, solicitarea nu a putut fi trimisă. Verificați câmpurile și încercați din "
+"nou."
+
+#, python-format
+msgid "Your details will be used to respond to your enquiry. Read our %s."
+msgstr "Datele dumneavoastră vor fi folosite pentru a răspunde solicitării. Citiți %s."
+
+msgid "privacy policy"
+msgstr "politica de confidențialitate"
+
+msgid "Changes not appearing on your website?"
+msgstr "Modificările nu apar pe site-ul dvs.?"
+
+msgid ""
+"If changes to the form language, labels, colours or fields are not visible, clear your "
+"website cache and refresh the page."
+msgstr ""
+"Dacă modificările limbii, etichetelor, culorilor sau câmpurilor formularului nu sunt "
+"vizibile, goliți memoria cache a site-ului și reîncărcați pagina."
+
+msgid ""
+"You may need to clear both your WordPress caching plugin cache and your hosting "
+"provider cache."
+msgstr ""
+"Este posibil să fie necesar să goliți atât memoria cache a pluginului WordPress, cât și"
+" pe cea a furnizorului de găzduire."
+
+msgid "Button background colour"
+msgstr "Culoarea fundalului butonului"
+
+msgid "Bytaria Simple Enquiry"
+msgstr ""
+
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Copy shortcode"
+msgstr "Copiază codul scurt"
+
+msgid "Email subject"
+msgstr "Subiectul e-mailului"
+
+msgid "Enter a valid recipient email address."
+msgstr ""
+
+msgid "Extra fields"
+msgstr "Câmpuri suplimentare"
+
+msgid "Field"
+msgstr "Câmp"
+
+msgid "Field background colour"
+msgstr "Culoarea fundalului câmpurilor"
+
+msgid "Field labels"
+msgstr "Etichetele câmpurilor"
+
+msgid "Form background colour"
+msgstr "Culoarea fundalului formularului"
+
+msgid "Form text colour"
+msgstr "Culoarea textului formularului"
+
+msgid "Frontend language"
+msgstr "Limba formularului"
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "Label"
+msgstr "Etichetă"
+
+msgid "Leave blank to use the translated default. Custom labels are shared across languages."
+msgstr ""
+
+msgid "Leave empty for transparent."
+msgstr "Lăsați necompletat pentru transparență."
+
+msgid "Long text"
+msgstr "Text lung"
+
+msgid ""
+"Messages are emailed, not stored in the WordPress database. Configure reliable outgoing"
+" mail (SMTP or transactional email) and test delivery before going live."
+msgstr ""
+
+msgid "New website enquiry"
+msgstr ""
+
+msgid "Open website to preview the form"
+msgstr ""
+
+msgid ""
+"Overrides the public form only. Languages without an installed translation fall back to"
+" English. A shortcode lang attribute takes precedence."
+msgstr ""
+
+msgid "Paste this into a Gutenberg Shortcode block or a shortcode widget in your page builder."
+msgstr ""
+
+msgid "Recipient email"
+msgstr "Adresa de e-mail a destinatarului"
+
+msgid "Required"
+msgstr "Obligatoriu"
+
+msgid "Shortcode"
+msgstr "Cod scurt"
+
+msgid "Simple Enquiry"
+msgstr ""
+
+msgid "Simple Enquiry shortcode"
+msgstr ""
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Transparent (leave empty)"
+msgstr "Transparent (lăsați necompletat)"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Up to five optional text or long-text fields. Leave the label empty to disable a field."
+msgstr ""
+
+msgid "Use WordPress site language (default)"
+msgstr ""
+
+msgid "Too many enquiries have been sent. Please try again later."
+msgstr "Au fost trimise prea multe solicitări. Vă rugăm să încercați din nou mai târziu."
+

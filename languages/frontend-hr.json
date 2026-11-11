@@ -1,0 +1,13 @@
+{
+  "Name": "Ime",
+  "Email": "E-pošta",
+  "Phone": "Telefon",
+  "Project location": "Lokacija projekta",
+  "How can we help?": "Kako vam možemo pomoći?",
+  "Send enquiry": "Pošalji upit",
+  "Thank you. Your enquiry has been sent.": "Hvala. Vaš upit je poslan.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Nažalost, upit nije moguće poslati. Provjerite polja i pokušajte ponovno.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Vaši podaci koristit će se za odgovor na upit. Pročitajte naša %s.",
+  "privacy policy": "pravila privatnosti",
+  "Too many enquiries have been sent. Please try again later.": "Poslano je previše upita. Pokušajte ponovno kasnije."
+}

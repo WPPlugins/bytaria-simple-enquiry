@@ -1,0 +1,171 @@
+Bytaria Simple Enquiry translations for hr.
+Copyright (C) 2026 Bytaria.
+Distributed under GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bytaria Simple Enquiry 0.2.12\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-03 19:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: hr\n"
+"Language-Team: hr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "Email"
+msgstr "E-pošta"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Project location"
+msgstr "Lokacija projekta"
+
+msgid "How can we help?"
+msgstr "Kako vam možemo pomoći?"
+
+msgid "Send enquiry"
+msgstr "Pošalji upit"
+
+msgid "Thank you. Your enquiry has been sent."
+msgstr "Hvala. Vaš upit je poslan."
+
+msgid "Sorry, your enquiry could not be sent. Please check the fields and try again."
+msgstr "Nažalost, upit nije moguće poslati. Provjerite polja i pokušajte ponovno."
+
+#, python-format
+msgid "Your details will be used to respond to your enquiry. Read our %s."
+msgstr "Vaši podaci koristit će se za odgovor na upit. Pročitajte naša %s."
+
+msgid "privacy policy"
+msgstr "pravila privatnosti"
+
+msgid "Changes not appearing on your website?"
+msgstr "Promjene se ne prikazuju na vašoj web-stranici?"
+
+msgid ""
+"If changes to the form language, labels, colours or fields are not visible, clear your "
+"website cache and refresh the page."
+msgstr ""
+"Ako promjene jezika, oznaka, boja ili polja obrasca nisu vidljive, očistite "
+"predmemoriju web-stranice i osvježite stranicu."
+
+msgid ""
+"You may need to clear both your WordPress caching plugin cache and your hosting "
+"provider cache."
+msgstr "Možda ćete morati očistiti predmemoriju dodatka za WordPress i pružatelja hostinga."
+
+msgid "Button background colour"
+msgstr ""
+
+msgid "Bytaria Simple Enquiry"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Copy shortcode"
+msgstr ""
+
+msgid "Email subject"
+msgstr ""
+
+msgid "Enter a valid recipient email address."
+msgstr ""
+
+msgid "Extra fields"
+msgstr ""
+
+msgid "Field"
+msgstr ""
+
+msgid "Field background colour"
+msgstr ""
+
+msgid "Field labels"
+msgstr ""
+
+msgid "Form background colour"
+msgstr ""
+
+msgid "Form text colour"
+msgstr ""
+
+msgid "Frontend language"
+msgstr ""
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Leave blank to use the translated default. Custom labels are shared across languages."
+msgstr ""
+
+msgid "Leave empty for transparent."
+msgstr ""
+
+msgid "Long text"
+msgstr ""
+
+msgid ""
+"Messages are emailed, not stored in the WordPress database. Configure reliable outgoing"
+" mail (SMTP or transactional email) and test delivery before going live."
+msgstr ""
+
+msgid "New website enquiry"
+msgstr ""
+
+msgid "Open website to preview the form"
+msgstr ""
+
+msgid ""
+"Overrides the public form only. Languages without an installed translation fall back to"
+" English. A shortcode lang attribute takes precedence."
+msgstr ""
+
+msgid "Paste this into a Gutenberg Shortcode block or a shortcode widget in your page builder."
+msgstr ""
+
+msgid "Recipient email"
+msgstr ""
+
+msgid "Required"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Simple Enquiry"
+msgstr ""
+
+msgid "Simple Enquiry shortcode"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Transparent (leave empty)"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Up to five optional text or long-text fields. Leave the label empty to disable a field."
+msgstr ""
+
+msgid "Use WordPress site language (default)"
+msgstr ""
+
+msgid "Too many enquiries have been sent. Please try again later."
+msgstr "Poslano je previše upita. Pokušajte ponovno kasnije."
+

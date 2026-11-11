@@ -1,0 +1,13 @@
+{
+  "Name": "Name",
+  "Email": "E-Mail",
+  "Phone": "Telefon",
+  "Project location": "Projektstandort",
+  "How can we help?": "Wie können wir helfen?",
+  "Send enquiry": "Anfrage senden",
+  "Thank you. Your enquiry has been sent.": "Vielen Dank. Ihre Anfrage wurde gesendet.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Ihre Anfrage konnte leider nicht gesendet werden. Bitte überprüfen Sie die Felder und versuchen Sie es erneut.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Wir verwenden Ihre Angaben, um Ihre Anfrage zu beantworten. Lesen Sie unsere %s.",
+  "privacy policy": "Datenschutzerklärung",
+  "Too many enquiries have been sent. Please try again later.": "Es wurden zu viele Anfragen gesendet. Bitte versuchen Sie es später erneut."
+}

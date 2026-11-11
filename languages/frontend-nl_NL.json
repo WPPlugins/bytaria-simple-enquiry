@@ -1,0 +1,13 @@
+{
+  "Name": "Naam",
+  "Email": "E-mail",
+  "Phone": "Telefoon",
+  "Project location": "Projectlocatie",
+  "How can we help?": "Waarmee kunnen we helpen?",
+  "Send enquiry": "Aanvraag verzenden",
+  "Thank you. Your enquiry has been sent.": "Bedankt. Uw aanvraag is verzonden.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Uw aanvraag kon niet worden verzonden. Controleer de velden en probeer het opnieuw.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "We gebruiken uw gegevens om uw aanvraag te beantwoorden. Lees ons %s.",
+  "privacy policy": "privacybeleid",
+  "Too many enquiries have been sent. Please try again later.": "Er zijn te veel aanvragen verzonden. Probeer het later opnieuw."
+}

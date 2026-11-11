@@ -1,0 +1,13 @@
+{
+  "Name": "Nimi",
+  "Email": "E-post",
+  "Phone": "Telefon",
+  "Project location": "Töö asukoht",
+  "How can we help?": "Töö kirjeldus",
+  "Send enquiry": "Saada päring",
+  "Thank you. Your enquiry has been sent.": "Täname! Teie päring on saadetud.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Päringu saatmine ebaõnnestus. Kontrollige välju ja proovige uuesti.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Kasutame teie andmeid päringule vastamiseks. Tutvuge meie %s.",
+  "privacy policy": "privaatsuspoliitikaga",
+  "Too many enquiries have been sent. Please try again later.": "Saadetud on liiga palju päringuid. Palun proovige hiljem uuesti."
+}

@@ -1,0 +1,13 @@
+{
+  "Name": "ชื่อ",
+  "Email": "อีเมล",
+  "Phone": "โทรศัพท์",
+  "Project location": "สถานที่โครงการ",
+  "How can we help?": "เราช่วยอะไรคุณได้บ้าง?",
+  "Send enquiry": "ส่งคำถาม",
+  "Thank you. Your enquiry has been sent.": "ขอบคุณ ส่งคำถามของคุณแล้ว",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "ขออภัย ไม่สามารถส่งคำถามได้ โปรดตรวจสอบข้อมูลและลองอีกครั้ง",
+  "Your details will be used to respond to your enquiry. Read our %s.": "เราจะใช้ข้อมูลของคุณเพื่อตอบคำถาม โปรดอ่าน%sของเรา",
+  "privacy policy": "นโยบายความเป็นส่วนตัว",
+  "Too many enquiries have been sent. Please try again later.": "ส่งคำขอมากเกินไป โปรดลองอีกครั้งในภายหลัง"
+}

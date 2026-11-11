@@ -1,0 +1,13 @@
+{
+  "Name": "Namn",
+  "Email": "E-post",
+  "Phone": "Telefon",
+  "Project location": "Projektplats",
+  "How can we help?": "Hur kan vi hjälpa dig?",
+  "Send enquiry": "Skicka förfrågan",
+  "Thank you. Your enquiry has been sent.": "Tack! Din förfrågan har skickats.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Din förfrågan kunde tyvärr inte skickas. Kontrollera fälten och försök igen.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Dina uppgifter används för att besvara din förfrågan. Läs vår %s.",
+  "privacy policy": "integritetspolicy",
+  "Too many enquiries have been sent. Please try again later.": "För många förfrågningar har skickats. Försök igen senare."
+}

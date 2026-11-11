@@ -1,0 +1,13 @@
+{
+  "Name": "Ad",
+  "Email": "E-posta",
+  "Phone": "Telefon",
+  "Project location": "Proje konumu",
+  "How can we help?": "Size nasıl yardımcı olabiliriz?",
+  "Send enquiry": "Talep gönder",
+  "Thank you. Your enquiry has been sent.": "Teşekkürler. Talebiniz gönderildi.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Üzgünüz, talebiniz gönderilemedi. Alanları kontrol edip tekrar deneyin.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Bilgileriniz talebinize yanıt vermek için kullanılacaktır. %s metnimizi okuyun.",
+  "privacy policy": "gizlilik politikası",
+  "Too many enquiries have been sent. Please try again later.": "Çok fazla talep gönderildi. Lütfen daha sonra tekrar deneyin."
+}

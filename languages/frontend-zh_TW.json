@@ -1,0 +1,13 @@
+{
+  "Name": "姓名",
+  "Email": "電子郵件",
+  "Phone": "電話",
+  "Project location": "專案地點",
+  "How can we help?": "請描述您的需求",
+  "Send enquiry": "傳送詢問",
+  "Thank you. Your enquiry has been sent.": "謝謝！您的詢問已送出。",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "傳送失敗，請檢查欄位後重試。",
+  "Your details will be used to respond to your enquiry. Read our %s.": "我們將使用您提供的資訊回覆詢問。請閱讀我們的%s。",
+  "privacy policy": "隱私權政策",
+  "Too many enquiries have been sent. Please try again later.": "提交的詢問過多。請稍後再試。"
+}

@@ -1,0 +1,13 @@
+{
+  "Name": "Navn",
+  "Email": "E-post",
+  "Phone": "Telefon",
+  "Project location": "Prosjektsted",
+  "How can we help?": "Hvordan kan vi hjelpe?",
+  "Send enquiry": "Send forespørsel",
+  "Thank you. Your enquiry has been sent.": "Takk. Forespørselen din er sendt.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Beklager, forespørselen kunne ikke sendes. Kontroller feltene og prøv igjen.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Opplysningene dine brukes til å svare på forespørselen. Les vår %s.",
+  "privacy policy": "personvernerklæring",
+  "Too many enquiries have been sent. Please try again later.": "For mange henvendelser er sendt. Prøv igjen senere."
+}

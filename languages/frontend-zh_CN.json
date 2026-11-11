@@ -1,0 +1,13 @@
+{
+  "Name": "姓名",
+  "Email": "电子邮箱",
+  "Phone": "电话",
+  "Project location": "项目地点",
+  "How can we help?": "请描述您的需求",
+  "Send enquiry": "发送咨询",
+  "Thank you. Your enquiry has been sent.": "谢谢！您的咨询已发送。",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "发送失败，请检查填写内容后重试。",
+  "Your details will be used to respond to your enquiry. Read our %s.": "我们将使用您提供的信息回复咨询。请阅读我们的%s。",
+  "privacy policy": "隐私政策",
+  "Too many enquiries have been sent. Please try again later.": "提交的咨询过多。请稍后重试。"
+}

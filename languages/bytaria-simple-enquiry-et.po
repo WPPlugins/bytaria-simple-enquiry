@@ -1,0 +1,181 @@
+Bytaria Simple Enquiry translations for et.
+Copyright (C) 2026 Bytaria.
+Distributed under GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bytaria Simple Enquiry 0.2.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-13 18:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: et\n"
+"Language-Team: et <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Email"
+msgstr "E-post"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Project location"
+msgstr "Töö asukoht"
+
+msgid "How can we help?"
+msgstr "Töö kirjeldus"
+
+msgid "Send enquiry"
+msgstr "Saada päring"
+
+msgid "Thank you. Your enquiry has been sent."
+msgstr "Täname! Teie päring on saadetud."
+
+msgid "Sorry, your enquiry could not be sent. Please check the fields and try again."
+msgstr "Päringu saatmine ebaõnnestus. Kontrollige välju ja proovige uuesti."
+
+#, python-format
+msgid "Your details will be used to respond to your enquiry. Read our %s."
+msgstr "Kasutame teie andmeid päringule vastamiseks. Tutvuge meie %s."
+
+msgid "privacy policy"
+msgstr "privaatsuspoliitikaga"
+
+msgid "Changes not appearing on your website?"
+msgstr "Kas muudatused ei ilmu teie veebilehel?"
+
+msgid ""
+"If changes to the form language, labels, colours or fields are not visible, clear your "
+"website cache and refresh the page."
+msgstr ""
+"Kui vormi keele, siltide, värvide või väljade muudatused ei ilmu, tühjendage veebilehe "
+"vahemälu ja värskendage lehte."
+
+msgid ""
+"You may need to clear both your WordPress caching plugin cache and your hosting "
+"provider cache."
+msgstr ""
+"Võimalik, et peate tühjendama nii WordPressi vahemälupistikprogrammi kui ka "
+"veebimajutusteenuse pakkuja vahemälu."
+
+msgid "Button background colour"
+msgstr "Nupu taustavärv"
+
+msgid "Bytaria Simple Enquiry"
+msgstr "Bytaria Simple Enquiry"
+
+msgid "Copied"
+msgstr "Kopeeritud"
+
+msgid "Copy shortcode"
+msgstr "Kopeeri lühikood"
+
+msgid "Email subject"
+msgstr "E-kirja teema"
+
+msgid "Enter a valid recipient email address."
+msgstr "Sisestage kehtiv saaja e-posti aadress."
+
+msgid "Extra fields"
+msgstr "Lisaväljad"
+
+msgid "Field"
+msgstr "Väli"
+
+msgid "Field background colour"
+msgstr "Väljade taustavärv"
+
+msgid "Field labels"
+msgstr "Väljade nimetused"
+
+msgid "Form background colour"
+msgstr "Vormi taustavärv"
+
+msgid "Form text colour"
+msgstr "Vormi teksti värv"
+
+msgid "Frontend language"
+msgstr "Vormi keel"
+
+msgid "Invalid request."
+msgstr "Vigane päring."
+
+msgid "Label"
+msgstr "Nimetus"
+
+msgid "Leave blank to use the translated default. Custom labels are shared across languages."
+msgstr ""
+"Tõlgitud vaikenimetuse kasutamiseks jätke tühjaks. Kohandatud nimetused kehtivad kõigis"
+" keeltes."
+
+msgid "Leave empty for transparent."
+msgstr "Läbipaistva tausta jaoks jätke tühjaks."
+
+msgid "Long text"
+msgstr "Pikk tekst"
+
+msgid ""
+"Messages are emailed, not stored in the WordPress database. Configure reliable outgoing"
+" mail (SMTP or transactional email) and test delivery before going live."
+msgstr ""
+"Sõnumid saadetakse e-postiga ning neid ei salvestata WordPressi andmebaasi. Seadistage "
+"usaldusväärne e-posti saatmine (SMTP või e-posti teenus) ja kontrollige enne avaldamist"
+" kohaletoimetamist."
+
+msgid "New website enquiry"
+msgstr "Uus veebilehe päring"
+
+msgid "Open website to preview the form"
+msgstr "Ava veebileht vormi eelvaateks"
+
+msgid ""
+"Overrides the public form only. Languages without an installed translation fall back to"
+" English. A shortcode lang attribute takes precedence."
+msgstr ""
+"Muudab ainult avaliku vormi keelt. Puuduva tõlke korral kasutatakse inglise keelt. "
+"Lühikoodi lang-atribuut on ülimuslik."
+
+msgid "Paste this into a Gutenberg Shortcode block or a shortcode widget in your page builder."
+msgstr "Lisage see Gutenbergi lühikoodiplokki või lehekoostaja lühikoodividinasse."
+
+msgid "Recipient email"
+msgstr "Saaja e-posti aadress"
+
+msgid "Required"
+msgstr "Kohustuslik"
+
+msgid "Shortcode"
+msgstr "Lühikood"
+
+msgid "Simple Enquiry"
+msgstr "Simple Enquiry"
+
+msgid "Simple Enquiry shortcode"
+msgstr "Simple Enquiry lühikood"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Transparent (leave empty)"
+msgstr "Läbipaistev (jätke tühjaks)"
+
+msgid "Type"
+msgstr "Tüüp"
+
+msgid "Up to five optional text or long-text fields. Leave the label empty to disable a field."
+msgstr ""
+"Kuni viis täiendavat teksti- või pika teksti välja. Välja keelamiseks jätke nimetus "
+"tühjaks."
+
+msgid "Use WordPress site language (default)"
+msgstr "Kasuta WordPressi veebilehe keelt (vaikimisi)"
+
+msgid "Too many enquiries have been sent. Please try again later."
+msgstr "Saadetud on liiga palju päringuid. Palun proovige hiljem uuesti."
+

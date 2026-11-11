@@ -1,0 +1,13 @@
+{
+  "Name": "Ім’я",
+  "Email": "Електронна пошта",
+  "Phone": "Телефон",
+  "Project location": "Місце реалізації проєкту",
+  "How can we help?": "Чим ми можемо допомогти?",
+  "Send enquiry": "Надіслати запит",
+  "Thank you. Your enquiry has been sent.": "Дякуємо. Ваш запит надіслано.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "На жаль, не вдалося надіслати запит. Перевірте поля та спробуйте ще раз.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Ми використаємо ваші дані, щоб відповісти на запит. Ознайомтеся з нашою %s.",
+  "privacy policy": "політикою конфіденційності",
+  "Too many enquiries have been sent. Please try again later.": "Надіслано забагато запитів. Спробуйте ще раз пізніше."
+}

@@ -1,0 +1,172 @@
+Bytaria Simple Enquiry translations for vi.
+Copyright (C) 2026 Bytaria.
+Distributed under GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bytaria Simple Enquiry 0.2.12\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-03 19:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: vi\n"
+"Language-Team: vi <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Name"
+msgstr "Họ tên"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgid "Project location"
+msgstr "Địa điểm dự án"
+
+msgid "How can we help?"
+msgstr "Chúng tôi có thể giúp gì cho bạn?"
+
+msgid "Send enquiry"
+msgstr "Gửi yêu cầu"
+
+msgid "Thank you. Your enquiry has been sent."
+msgstr "Cảm ơn. Yêu cầu của bạn đã được gửi."
+
+msgid "Sorry, your enquiry could not be sent. Please check the fields and try again."
+msgstr "Rất tiếc, không thể gửi yêu cầu. Vui lòng kiểm tra các trường và thử lại."
+
+#, python-format
+msgid "Your details will be used to respond to your enquiry. Read our %s."
+msgstr "Thông tin của bạn sẽ được dùng để trả lời yêu cầu. Vui lòng đọc %s của chúng tôi."
+
+msgid "privacy policy"
+msgstr "chính sách quyền riêng tư"
+
+msgid "Changes not appearing on your website?"
+msgstr "Các thay đổi không hiển thị trên trang web của bạn?"
+
+msgid ""
+"If changes to the form language, labels, colours or fields are not visible, clear your "
+"website cache and refresh the page."
+msgstr ""
+"Nếu thay đổi về ngôn ngữ, nhãn, màu sắc hoặc trường của biểu mẫu không xuất hiện, hãy "
+"xóa bộ nhớ đệm của trang web và tải lại trang."
+
+msgid ""
+"You may need to clear both your WordPress caching plugin cache and your hosting "
+"provider cache."
+msgstr ""
+"Bạn có thể cần xóa cả bộ nhớ đệm của plugin WordPress và của nhà cung cấp dịch vụ lưu "
+"trữ."
+
+msgid "Button background colour"
+msgstr ""
+
+msgid "Bytaria Simple Enquiry"
+msgstr ""
+
+msgid "Copied"
+msgstr ""
+
+msgid "Copy shortcode"
+msgstr ""
+
+msgid "Email subject"
+msgstr ""
+
+msgid "Enter a valid recipient email address."
+msgstr ""
+
+msgid "Extra fields"
+msgstr ""
+
+msgid "Field"
+msgstr ""
+
+msgid "Field background colour"
+msgstr ""
+
+msgid "Field labels"
+msgstr ""
+
+msgid "Form background colour"
+msgstr ""
+
+msgid "Form text colour"
+msgstr ""
+
+msgid "Frontend language"
+msgstr ""
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Leave blank to use the translated default. Custom labels are shared across languages."
+msgstr ""
+
+msgid "Leave empty for transparent."
+msgstr ""
+
+msgid "Long text"
+msgstr ""
+
+msgid ""
+"Messages are emailed, not stored in the WordPress database. Configure reliable outgoing"
+" mail (SMTP or transactional email) and test delivery before going live."
+msgstr ""
+
+msgid "New website enquiry"
+msgstr ""
+
+msgid "Open website to preview the form"
+msgstr ""
+
+msgid ""
+"Overrides the public form only. Languages without an installed translation fall back to"
+" English. A shortcode lang attribute takes precedence."
+msgstr ""
+
+msgid "Paste this into a Gutenberg Shortcode block or a shortcode widget in your page builder."
+msgstr ""
+
+msgid "Recipient email"
+msgstr ""
+
+msgid "Required"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Simple Enquiry"
+msgstr ""
+
+msgid "Simple Enquiry shortcode"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Transparent (leave empty)"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Up to five optional text or long-text fields. Leave the label empty to disable a field."
+msgstr ""
+
+msgid "Use WordPress site language (default)"
+msgstr ""
+
+msgid "Too many enquiries have been sent. Please try again later."
+msgstr "Đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau."
+

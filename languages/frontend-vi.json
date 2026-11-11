@@ -1,0 +1,13 @@
+{
+  "Name": "Họ tên",
+  "Email": "Email",
+  "Phone": "Điện thoại",
+  "Project location": "Địa điểm dự án",
+  "How can we help?": "Chúng tôi có thể giúp gì cho bạn?",
+  "Send enquiry": "Gửi yêu cầu",
+  "Thank you. Your enquiry has been sent.": "Cảm ơn. Yêu cầu của bạn đã được gửi.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Rất tiếc, không thể gửi yêu cầu. Vui lòng kiểm tra các trường và thử lại.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Thông tin của bạn sẽ được dùng để trả lời yêu cầu. Vui lòng đọc %s của chúng tôi.",
+  "privacy policy": "chính sách quyền riêng tư",
+  "Too many enquiries have been sent. Please try again later.": "Đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau."
+}

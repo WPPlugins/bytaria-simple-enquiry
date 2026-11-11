@@ -1,0 +1,13 @@
+{
+  "Name": "Vārds",
+  "Email": "E-pasts",
+  "Phone": "Tālrunis",
+  "Project location": "Projekta atrašanās vieta",
+  "How can we help?": "Kā varam palīdzēt?",
+  "Send enquiry": "Nosūtīt pieprasījumu",
+  "Thank you. Your enquiry has been sent.": "Paldies. Jūsu pieprasījums ir nosūtīts.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Diemžēl pieprasījumu neizdevās nosūtīt. Pārbaudiet laukus un mēģiniet vēlreiz.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "Jūsu dati tiks izmantoti, lai atbildētu uz pieprasījumu. Izlasiet mūsu %s.",
+  "privacy policy": "privātuma politiku",
+  "Too many enquiries have been sent. Please try again later.": "Nosūtīts pārāk daudz pieprasījumu. Mēģiniet vēlreiz vēlāk."
+}

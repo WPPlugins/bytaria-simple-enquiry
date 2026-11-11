@@ -1,0 +1,13 @@
+{
+  "Name": "الاسم",
+  "Email": "البريد الإلكتروني",
+  "Phone": "الهاتف",
+  "Project location": "موقع المشروع",
+  "How can we help?": "كيف يمكننا مساعدتك؟",
+  "Send enquiry": "إرسال الاستفسار",
+  "Thank you. Your enquiry has been sent.": "شكرًا لك. تم إرسال استفسارك.",
+  "Sorry, your enquiry could not be sent. Please check the fields and try again.": "تعذّر إرسال الاستفسار. يُرجى التحقق من الحقول والمحاولة مرة أخرى.",
+  "Your details will be used to respond to your enquiry. Read our %s.": "سنستخدم بياناتك للرد على استفسارك. اقرأ %s.",
+  "privacy policy": "سياسة الخصوصية",
+  "Too many enquiries have been sent. Please try again later.": "تم إرسال عدد كبير جدًا من الاستفسارات. يُرجى المحاولة مرة أخرى لاحقًا."
+}
