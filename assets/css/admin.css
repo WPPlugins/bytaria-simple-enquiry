@@ -1,0 +1,172 @@
+/* Bytaria Fusion admin design. Every selector is scoped to the plugin page. */
+.bytaria-bse-admin {
+    --bytaria-bg: #F0F4FA;
+    --bytaria-surface: #FFFFFF;
+    --bytaria-border: #D5DFEC;
+    --bytaria-primary: #1465CC;
+    --bytaria-energy: #C64B12;
+    --bytaria-text: #17283E;
+    --bytaria-muted: #586A80;
+    --bytaria-button-text: #FFFFFF;
+    color-scheme: light;
+    color: var(--bytaria-text);
+    background: var(--bytaria-bg);
+    padding: clamp(12px, 2.4vw, 28px);
+    max-width: 1040px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+.bytaria-bse-admin[data-bytaria-bse-theme="dark"] {
+    --bytaria-bg: #0C1320;
+    --bytaria-surface: #172233;
+    --bytaria-border: #2C3B50;
+    --bytaria-primary: #4C9AFF;
+    --bytaria-energy: #FF7438;
+    --bytaria-text: #E9F1FC;
+    --bytaria-muted: #9CAEC5;
+    --bytaria-button-text: #0C1320;
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    .bytaria-bse-admin[data-bytaria-bse-theme="system"] {
+        --bytaria-bg: #0C1320;
+        --bytaria-surface: #172233;
+        --bytaria-border: #2C3B50;
+        --bytaria-primary: #4C9AFF;
+        --bytaria-energy: #FF7438;
+        --bytaria-text: #E9F1FC;
+        --bytaria-muted: #9CAEC5;
+        --bytaria-button-text: #0C1320;
+        color-scheme: dark;
+    }
+}
+.bytaria-bse-admin .bytaria-bse-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    border-block-end: 3px solid var(--bytaria-primary);
+    padding-block-end: 18px;
+    margin-block-end: 20px;
+}
+.bytaria-bse-admin .bytaria-bse-brand {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .14em;
+    border-inline-start: 4px solid var(--bytaria-energy);
+    padding-inline-start: 8px;
+}
+.bytaria-bse-admin h1, .bytaria-bse-admin h2,
+.bytaria-bse-admin .form-table th, .bytaria-bse-admin .form-table td,
+.bytaria-bse-admin .widefat th, .bytaria-bse-admin .widefat td {
+    color: var(--bytaria-text);
+}
+.bytaria-bse-admin h1 { font-size: 26px; padding: 8px 0 0; line-height: 1.25; }
+.bytaria-bse-admin h2 { font-size: 18px; margin: 0 0 12px; line-height: 1.35; }
+.bytaria-bse-admin p, .bytaria-bse-admin .description { color: var(--bytaria-muted); }
+.bytaria-bse-admin .bytaria-bse-theme-form { max-width: 340px; }
+.bytaria-bse-admin .bytaria-bse-theme-form label { display: block; font-weight: 600; margin-block-end: 6px; }
+.bytaria-bse-admin .bytaria-bse-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bytaria-bse-admin .bytaria-bse-panel {
+    background: var(--bytaria-surface);
+    border: 1px solid var(--bytaria-border);
+    border-radius: 10px;
+    padding: clamp(12px, 2vw, 22px);
+    margin-block-end: 16px;
+    min-width: 0;
+}
+.bytaria-bse-admin .form-table { margin-block-start: 0; }
+.bytaria-bse-admin .form-table th { width: 205px; }
+.bytaria-bse-admin input:not([type="hidden"]):not([type="submit"]),
+.bytaria-bse-admin select, .bytaria-bse-admin textarea {
+    background-color: var(--bytaria-surface);
+    color: var(--bytaria-text);
+    border: 1px solid var(--bytaria-muted);
+    border-radius: 5px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+/* Use the browser's native select arrow so it remains visible in dark mode. */
+.bytaria-bse-admin select { appearance: auto; background-image: none; padding-inline: 8px; }
+.bytaria-bse-admin input::placeholder { color: var(--bytaria-muted); opacity: 1; }
+.bytaria-bse-admin input[type="checkbox"] { appearance: auto; accent-color: var(--bytaria-primary); }
+.bytaria-bse-admin input[type="checkbox"]:checked::before { content: none; }
+.bytaria-bse-admin input[type="color"] { width: 40px; height: 32px; padding: 3px; vertical-align: middle; }
+.bytaria-bse-admin .bytaria-bse-hex { width: 140px; }
+.bytaria-bse-admin .button {
+    background: var(--bytaria-surface);
+    border: 1px solid var(--bytaria-primary);
+    color: var(--bytaria-primary);
+    border-radius: 5px;
+    white-space: normal;
+}
+.bytaria-bse-admin .button-primary {
+    background: var(--bytaria-primary);
+    color: var(--bytaria-button-text);
+    border-color: var(--bytaria-primary);
+}
+.bytaria-bse-admin .button:hover { text-decoration: underline; }
+.bytaria-bse-admin a { color: var(--bytaria-primary); text-decoration: underline; }
+.bytaria-bse-admin :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--bytaria-primary);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+.bytaria-bse-admin .bytaria-bse-table-scroll { overflow-x: auto; padding: 4px; }
+.bytaria-bse-admin .widefat { background: var(--bytaria-surface); border-color: var(--bytaria-border); box-shadow: none; min-width: 430px; }
+.bytaria-bse-admin .widefat thead th { border-color: var(--bytaria-border); }
+.bytaria-bse-admin .widefat.striped tbody tr:nth-child(odd) { background: var(--bytaria-bg); }
+.bytaria-bse-admin .widefat input[type="text"] { width: 100%; }
+.bytaria-bse-admin #bse-copy-feedback { display: inline-block; margin-inline-start: 8px; }
+.bytaria-bse-admin .submit { margin-block: 0 16px; padding: 0; }
+@media (max-width: 782px) {
+    .bytaria-bse-admin .form-table th { width: auto; }
+    .bytaria-bse-admin .regular-text { width: 100%; }
+    .bytaria-bse-admin .bytaria-bse-hex { width: 140px; }
+    .bytaria-bse-admin #bse-copy-shortcode { margin-block-start: 8px; }
+}
+/* Override WordPress core hover/focus colours within this page only. */
+.bytaria-bse-admin .button:hover, .bytaria-bse-admin .button:focus {
+    background: var(--bytaria-surface);
+    color: var(--bytaria-primary);
+    border-color: var(--bytaria-primary);
+}
+.bytaria-bse-admin .button-primary:hover, .bytaria-bse-admin .button-primary:focus {
+    background: var(--bytaria-primary);
+    color: var(--bytaria-button-text);
+    border-color: var(--bytaria-primary);
+}
+.bytaria-bse-admin .bytaria-bse-table-scroll:focus-visible {
+    outline: 2px solid var(--bytaria-primary);
+    outline-offset: 2px;
+}
+
+/* WordPress core also colours selects on hover and focus. Keep both the
+ * closed control and its native option list readable in either scheme. */
+.wp-core-ui .bytaria-bse-admin select,
+.wp-core-ui .bytaria-bse-admin select:hover,
+.wp-core-ui .bytaria-bse-admin select:focus,
+.wp-core-ui .bytaria-bse-admin select:active,
+.bytaria-bse-admin select:hover,
+.bytaria-bse-admin select:focus,
+.bytaria-bse-admin select:active {
+    color: var(--bytaria-text);
+    background-color: var(--bytaria-surface);
+    border-color: var(--bytaria-muted);
+    background-image: none;
+    appearance: auto;
+}
+.bytaria-bse-admin select option,
+.bytaria-bse-admin select optgroup {
+    color: var(--bytaria-text);
+    background-color: var(--bytaria-surface);
+}
+.bytaria-bse-admin .bytaria-bse-field-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: 10px;
+    margin-block: 6px;
+}
