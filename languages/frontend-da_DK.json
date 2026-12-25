@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Beklager, din forespørgsel kunne ikke sendes. Kontrollér felterne, og prøv igen.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Dine oplysninger bruges til at besvare din forespørgsel. Læs vores %s.",
   "privacy policy": "privatlivspolitik",
-  "Too many enquiries have been sent. Please try again later.": "Der er sendt for mange forespørgsler. Prøv igen senere."
+  "Too many enquiries have been sent. Please try again later.": "Der er sendt for mange forespørgsler. Prøv igen senere.",
+  "Unable to prepare the form. Please check your connection and try again.": "Formularen kunne ikke klargøres. Kontrollér din forbindelse, og prøv igen."
 }

@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "מצטערים, לא ניתן לשלוח את הפנייה. יש לבדוק את השדות ולנסות שוב.",
   "Your details will be used to respond to your enquiry. Read our %s.": "הפרטים שלך ישמשו למענה לפנייה. ניתן לקרוא את %s שלנו.",
   "privacy policy": "מדיניות הפרטיות",
-  "Too many enquiries have been sent. Please try again later.": "נשלחו יותר מדי פניות. יש לנסות שוב מאוחר יותר."
+  "Too many enquiries have been sent. Please try again later.": "נשלחו יותר מדי פניות. יש לנסות שוב מאוחר יותר.",
+  "Unable to prepare the form. Please check your connection and try again.": "לא ניתן להכין את הטופס. יש לבדוק את החיבור ולנסות שוב."
 }

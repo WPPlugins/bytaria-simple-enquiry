@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Sajnáljuk, az üzenetet nem sikerült elküldeni. Ellenőrizze a mezőket, és próbálja újra.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Adatait a megkeresés megválaszolására használjuk. Olvassa el %s.",
   "privacy policy": "adatvédelmi tájékoztatónkat",
-  "Too many enquiries have been sent. Please try again later.": "Túl sok megkeresés érkezett. Próbálja újra később."
+  "Too many enquiries have been sent. Please try again later.": "Túl sok megkeresés érkezett. Próbálja újra később.",
+  "Unable to prepare the form. Please check your connection and try again.": "Az űrlapot nem sikerült előkészíteni. Ellenőrizze a kapcsolatot, majd próbálja újra."
 }

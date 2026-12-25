@@ -1,15 +1,15 @@
-Bytaria Simple Enquiry translations for he_IL.
-Copyright (C) 2026 Bytaria.
-Distributed under GPLv2 or later.
+# Bytaria Simple Enquiry translations for he_IL.
+# Copyright (C) 2026 Bytaria.
+# Distributed under GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bytaria Simple Enquiry 0.2.12\n"
-"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"Project-Id-Version: Bytaria Simple Enquiry 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bytaria-simple-enquiry/\n"
 "POT-Creation-Date: 2026-11-03 19:07+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: Bytaria\n"
 "Language: he_IL\n"
-"Language-Team: he_IL <LL@li.org>\n"
+"Language-Team: Bytaria\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -50,16 +50,10 @@ msgstr "מדיניות הפרטיות"
 msgid "Changes not appearing on your website?"
 msgstr "השינויים לא מופיעים באתר שלך?"
 
-msgid ""
-"If changes to the form language, labels, colours or fields are not visible, clear your "
-"website cache and refresh the page."
-msgstr ""
-"אם שינויים בשפת הטופס, בתוויות, בצבעים או בשדות אינם מוצגים, יש לנקות את מטמון האתר "
-"ולרענן את הדף."
+msgid "If changes to the form language, labels, colours or fields are not visible, clear your website cache and refresh the page."
+msgstr "אם שינויים בשפת הטופס, בתוויות, בצבעים או בשדות אינם מוצגים, יש לנקות את מטמון האתר ולרענן את הדף."
 
-msgid ""
-"You may need to clear both your WordPress caching plugin cache and your hosting "
-"provider cache."
+msgid "You may need to clear both your WordPress caching plugin cache and your hosting provider cache."
 msgstr "ייתכן שיהיה צורך לנקות גם את המטמון של תוסף WordPress וגם את המטמון של ספק האחסון."
 
 msgid "Button background colour"
@@ -116,9 +110,7 @@ msgstr ""
 msgid "Long text"
 msgstr ""
 
-msgid ""
-"Messages are emailed, not stored in the WordPress database. Configure reliable outgoing"
-" mail (SMTP or transactional email) and test delivery before going live."
+msgid "Messages are emailed, not stored in the WordPress database. Configure reliable outgoing mail (SMTP or transactional email) and test delivery before going live."
 msgstr ""
 
 msgid "New website enquiry"
@@ -127,9 +119,7 @@ msgstr ""
 msgid "Open website to preview the form"
 msgstr ""
 
-msgid ""
-"Overrides the public form only. Languages without an installed translation fall back to"
-" English. A shortcode lang attribute takes precedence."
+msgid "Overrides the public form only. Languages without an installed translation fall back to English. A shortcode lang attribute takes precedence."
 msgstr ""
 
 msgid "Paste this into a Gutenberg Shortcode block or a shortcode widget in your page builder."
@@ -168,3 +158,221 @@ msgstr ""
 msgid "Too many enquiries have been sent. Please try again later."
 msgstr "נשלחו יותר מדי פניות. יש לנסות שוב מאוחר יותר."
 
+msgid "Unable to prepare the form. Please check your connection and try again."
+msgstr "לא ניתן להכין את הטופס. יש לבדוק את החיבור ולנסות שוב."
+
+#. Description of the plugin
+#: bytaria-simple-enquiry.php:4
+msgid "A lightweight, accessible enquiry form with email delivery and built-in spam controls. Use [bytaria_enquiry_form]."
+msgstr ""
+
+#. Author of the plugin
+#: bytaria-simple-enquiry.php:8
+msgid "Bytaria"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:419
+msgid "You do not have permission to change these settings."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:427
+msgid "Invalid appearance preference."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:460
+msgid "Configure your website enquiry form."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:464
+msgid "Admin appearance"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:467
+msgid "System"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:468
+msgid "Light"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:469
+msgid "Dark"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:471
+msgid "Save appearance"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:473
+msgid "Only affects your admin view. Save form changes before switching appearance."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:480
+msgid "Language and email delivery"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:489
+msgid "Overrides the public form only. Unsupported site languages fall back to English. A shortcode lang attribute takes precedence."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:490
+msgid "Open website"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:495
+msgid "Subject used for incoming enquiry emails."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:498
+msgid "Form layout"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:499
+msgid "Control the maximum width, alignment and spacing of your public form. The form never exceeds its available container width."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:501
+msgid "Maximum form width"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:503
+msgid "Width unit"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:507
+msgid "240–1920 pixels or 10–100 percent of the available width. A value of 100% fills the containing block. Percentage widths retain at least 240 pixels when space permits."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:508
+msgid "Form alignment"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:510
+msgid "Left"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:511
+msgid "Centre"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:512
+msgid "Right"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:514
+msgid "Field layout"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:516
+msgid "Responsive two columns"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:517
+msgid "Single column"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:519
+msgid "Responsive mode automatically stacks fields in containers below 544 pixels. Long-text fields always span the full width."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:520
+msgid "Field spacing"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:522
+msgid "Space between fields, from 8 to 48 pixels."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:526
+msgid "Public form appearance"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:527
+msgid "Your public form appearance is separate from the administration theme."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:529
+msgid "Appearance mode"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:531
+msgid "Automatic (website or system)"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:532
+msgid "Light preset"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:533
+msgid "Dark preset"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:534
+msgid "Custom colours"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:535
+msgid "Inherit website styling"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:537
+msgid "Automatic follows supported website theme switches, otherwise the visitor’s system preference. Inherit leaves visual styling to the website and retains the form layout."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:539
+msgid "Custom palette"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:540
+msgid "These values apply in Custom colours mode only. They are saved even when another mode is selected. Check text contrast against the selected backgrounds."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:547
+msgid "Field text colour"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:548
+msgid "Field border colour"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:550
+msgid "Button text colour"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:551
+msgid "Focus outline colour"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:569
+msgid "Customisable field"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:572
+msgid "Show this field"
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:573
+msgid "Use any label for this optional text field, or hide it. When shown, it stays between Phone and the message field. The location=\"no\" shortcode attribute can also hide it for individual forms."
+msgstr ""
+
+#: includes/class-bytaria-bse-plugin.php:580
+msgid "Extra fields table"
+msgstr ""
+
+#. translators: %d: extra field number.
+#: includes/class-bytaria-bse-plugin.php:585
+#, php-format
+msgid "Label for extra field %d"
+msgstr ""
+
+#. translators: %d: extra field number.
+#: includes/class-bytaria-bse-plugin.php:585
+#, php-format
+msgid "Type for extra field %d"
+msgstr ""
+
+#. translators: %d: extra field number.
+#: includes/class-bytaria-bse-plugin.php:585
+#, php-format
+msgid "Required extra field %d"
+msgstr ""

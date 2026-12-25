@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "傳送失敗，請檢查欄位後重試。",
   "Your details will be used to respond to your enquiry. Read our %s.": "我們將使用您提供的資訊回覆詢問。請閱讀我們的%s。",
   "privacy policy": "隱私權政策",
-  "Too many enquiries have been sent. Please try again later.": "提交的詢問過多。請稍後再試。"
+  "Too many enquiries have been sent. Please try again later.": "提交的詢問過多。請稍後再試。",
+  "Unable to prepare the form. Please check your connection and try again.": "無法準備表單。請檢查您的網路連線，然後再試一次。"
 }

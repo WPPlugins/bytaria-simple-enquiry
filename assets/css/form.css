@@ -1,31 +1,192 @@
-.bse-form-wrap{color:inherit;max-width:100%;font-size:16px;line-height:1.5}
-.bse-form-wrap *{box-sizing:border-box}
-.bse-form-wrap h2{margin:0 0 1.25rem;font-size:clamp(1.25rem,2vw,1.5rem)}
-.bse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.3rem}
-.bse-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
-.bse-full{grid-column:1/-1}
-.bse-field label{font-size:.9rem;font-weight:600}
-.bse-field input,.bse-field textarea{display:block;width:100%;border:1px solid #bac5cb;border-radius:5px;padding:.75rem .85rem;background:#fff;color:#20272b;font:inherit;line-height:1.45;box-shadow:none}
-.bse-field input{min-height:46px}
-.bse-field textarea{resize:vertical;min-height:145px}
-.bse-field input:focus-visible,.bse-field textarea:focus-visible{outline:2px solid #287f91;outline-offset:2px;border-color:#287f91}
-.bse-submit{display:inline-flex;align-items:center;justify-content:center;margin-top:1.2rem;padding:.8rem 1.6rem;min-height:46px;border:0;border-radius:5px;background:#20272b;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .15s ease}
-.bse-submit:hover{background:#35515c}
-.bse-submit:focus-visible{outline:3px solid #69c4d1;outline-offset:3px}
-.bse-privacy{margin:1rem 0 0;font-size:.85rem;opacity:.85}
-.bse-privacy a{text-decoration:underline}
-.bse-notice{padding:.85rem 1rem;margin:0 0 1.2rem;border-radius:5px;border:1px solid}
-.bse-success{background:#eaf6ef;color:#14532d;border-color:#86c6a0}
-.bse-error{background:#fff1f0;color:#842029;border-color:#e5a3a3}
-.bse-trap{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
-@media(max-width:640px){.bse-grid{grid-template-columns:1fr}.bse-full{grid-column:auto}.bse-submit{width:100%}}
-@media(prefers-reduced-motion:reduce){.bse-submit{transition:none}}
+/* Form layout is independent of the site's visual theme and viewport. */
+.bse-form-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    /* Honour the selected cap except for a 240px usability floor when space permits. */
+    width: min(100%, max(240px, var(--bse-layout-width, 800px)));
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    container: bse-layout / inline-size;
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+/* Explicit alignment wins over generic Gutenberg/theme block alignment rules. */
+.bse-form-wrap[data-bse-alignment="center"] { margin-left: auto !important; margin-right: auto !important; }
+.bse-form-wrap[data-bse-alignment="left"] { margin-left: 0 !important; margin-right: auto !important; }
+.bse-form-wrap[data-bse-alignment="right"] { margin-left: auto !important; margin-right: 0 !important; }
+.bse-form-wrap *, .bse-form-wrap *::before, .bse-form-wrap *::after { box-sizing: border-box; }
+.bse-form-wrap .bse-form { margin: 0; min-width: 0; max-width: 100%; }
+.bse-form-wrap h2 { margin: 0 0 1.25rem; }
+.bse-form-wrap .bse-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bse-layout-gap, 16px);
+    min-width: 0;
+}
+.bse-form-wrap .bse-field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.bse-form-wrap .bse-full { grid-column: 1 / -1; }
+.bse-form-wrap .bse-field input,
+.bse-form-wrap .bse-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.bse-form-wrap .bse-field input { min-height: 46px; }
+.bse-form-wrap .bse-field textarea { resize: vertical; min-height: 145px; }
+.bse-form-wrap .bse-submit { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 46px; margin-top: var(--bse-layout-gap, 16px); white-space: normal; overflow-wrap: anywhere; }
+.bse-form-wrap .bse-privacy { margin: var(--bse-layout-gap, 16px) 0 0; }
+.bse-form-wrap .bse-privacy a { text-decoration: underline; }
+.bse-form-wrap .bse-notice { padding: .85rem 1rem; margin: 0 0 var(--bse-layout-gap, 16px); border-radius: 5px; border: 1px solid; }
+.bse-form-wrap .bse-notice[hidden] { display: none; }
+.bse-form-wrap .bse-trap { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 
-.bse-form-wrap{color:var(--bse-text,#20272b)}
-.bse-form-wrap .bse-submit{background:var(--bse-button,#20272b)}
-.bse-form-wrap .bse-submit:hover{filter:brightness(1.18)}
-.bse-form-wrap[dir="rtl"] .bse-field{text-align:right}
+/* An old browser without container queries safely keeps a single column. */
+@container bse-layout (min-width: 544px) {
+    .bse-form-wrap[data-bse-columns="responsive"] .bse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container bse-layout (max-width: 360px) {
+    .bse-form-wrap .bse-submit { width: 100%; }
+}
 
-/* Optional visual controls; defaults preserve the original design. */
-.bse-form-wrap{background:var(--bse-background,transparent)}
-.bse-form-wrap .bse-field input,.bse-form-wrap .bse-field textarea{background:var(--bse-field-bg,#fff)}
+/* Presets: site/theme hooks can override --bse-* variables on an ancestor.
+   Private preset and custom values are fallbacks, not forced theme overrides. */
+.bse-form-wrap {
+    --bse-preset-text: #20272b;
+    --bse-preset-field-bg: #ffffff;
+    --bse-preset-field-text: #20272b;
+    --bse-preset-border: #718694;
+    --bse-preset-button: #174b65;
+    --bse-preset-button-text: #ffffff;
+    --bse-preset-focus: #126a89;
+    --bse-preset-success-bg: #eaf6ef;
+    --bse-preset-success-text: #14532d;
+    --bse-preset-success-border: #75ad88;
+    --bse-preset-error-bg: #fff1f0;
+    --bse-preset-error-text: #842029;
+    --bse-preset-error-border: #c97b7b;
+    --bse-preset-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+    .bse-form-wrap[data-bse-style="auto"] {
+        --bse-preset-text: #e6eff9;
+        --bse-preset-field-bg: #15283b;
+        --bse-preset-field-text: #f0f7ff;
+        --bse-preset-border: #8096ad;
+        --bse-preset-button: #5acde5;
+        --bse-preset-button-text: #082030;
+        --bse-preset-focus: #77dcf0;
+        --bse-preset-success-bg: #16392d;
+        --bse-preset-success-text: #c8f4d8;
+        --bse-preset-success-border: #72b996;
+        --bse-preset-error-bg: #40212a;
+        --bse-preset-error-text: #ffdbdf;
+        --bse-preset-error-border: #df929c;
+        --bse-preset-scheme: dark;
+    }
+}
+.bse-form-wrap[data-bse-style="dark"],
+:where(html[data-theme="dark"], body[data-theme="dark"], html[data-color-scheme="dark"], body[data-color-scheme="dark"], html.dark, body.dark) .bse-form-wrap[data-bse-style="auto"],
+:root[data-bsb-mode="dark"] .bse-form-wrap[data-bse-style="auto"] {
+    --bse-preset-text: #e6eff9;
+    --bse-preset-field-bg: #15283b;
+    --bse-preset-field-text: #f0f7ff;
+    --bse-preset-border: #8096ad;
+    --bse-preset-button: #5acde5;
+    --bse-preset-button-text: #082030;
+    --bse-preset-focus: #77dcf0;
+    --bse-preset-success-bg: #16392d;
+    --bse-preset-success-text: #c8f4d8;
+    --bse-preset-success-border: #72b996;
+    --bse-preset-error-bg: #40212a;
+    --bse-preset-error-text: #ffdbdf;
+    --bse-preset-error-border: #df929c;
+    --bse-preset-scheme: dark;
+}
+:where(html[data-theme="light"], body[data-theme="light"], html[data-color-scheme="light"], body[data-color-scheme="light"], html.light, body.light) .bse-form-wrap[data-bse-style="auto"],
+:root[data-bsb-mode="light"] .bse-form-wrap[data-bse-style="auto"] {
+    --bse-preset-text: #20272b;
+    --bse-preset-field-bg: #ffffff;
+    --bse-preset-field-text: #20272b;
+    --bse-preset-border: #718694;
+    --bse-preset-button: #174b65;
+    --bse-preset-button-text: #ffffff;
+    --bse-preset-focus: #126a89;
+    --bse-preset-success-bg: #eaf6ef;
+    --bse-preset-success-text: #14532d;
+    --bse-preset-success-border: #75ad88;
+    --bse-preset-error-bg: #fff1f0;
+    --bse-preset-error-text: #842029;
+    --bse-preset-error-border: #c97b7b;
+    --bse-preset-scheme: light;
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) {
+    color: var(--bse-text, var(--bse-config-text, var(--bse-preset-text)));
+    background: var(--bse-background, var(--bse-config-background, transparent));
+    color-scheme: var(--bse-preset-scheme);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) h2 {
+    color: inherit;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-field label {
+    color: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-field input,
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-field textarea {
+    border: 1px solid var(--bse-border, var(--bse-config-border, var(--bse-preset-border)));
+    border-radius: 5px;
+    padding: .75rem .85rem;
+    background: var(--bse-field-bg, var(--bse-config-field-bg, var(--bse-preset-field-bg)));
+    color: var(--bse-field-text, var(--bse-config-field-text, var(--bse-preset-field-text)));
+    font: inherit;
+    line-height: 1.45;
+    box-shadow: none;
+}
+.bse-form-wrap .bse-field input:focus-visible,
+.bse-form-wrap .bse-field textarea:focus-visible,
+.bse-form-wrap .bse-submit:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-field input:focus-visible,
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-field textarea:focus-visible,
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-submit:focus-visible {
+    outline-color: var(--bse-focus, var(--bse-config-focus, var(--bse-preset-focus)));
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-submit {
+    padding: .8rem 1.6rem;
+    border: 0;
+    border-radius: 5px;
+    color: var(--bse-button-text, var(--bse-config-button-text, var(--bse-preset-button-text)));
+    background: var(--bse-button, var(--bse-config-button, var(--bse-preset-button)));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .15s ease;
+}
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-submit:not(:disabled):hover { filter: brightness(1.10); }
+.bse-form-wrap .bse-submit:disabled { cursor: not-allowed; }
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-privacy { color: inherit; font-size: .85rem; }
+.bse-form-wrap:not([data-bse-style="inherit"]) .bse-privacy a { color: inherit; }
+.bse-form-wrap .bse-success {
+    background: var(--bse-success-bg, var(--bse-preset-success-bg));
+    color: var(--bse-success-text, var(--bse-preset-success-text));
+    border-color: var(--bse-success-border, var(--bse-preset-success-border));
+}
+.bse-form-wrap .bse-error {
+    background: var(--bse-error-bg, var(--bse-preset-error-bg));
+    color: var(--bse-error-text, var(--bse-preset-error-text));
+    border-color: var(--bse-error-border, var(--bse-preset-error-border));
+}
+.bse-form-wrap[dir="rtl"] .bse-field { text-align: right; }
+@media (prefers-reduced-motion: reduce) {
+    .bse-form-wrap .bse-submit { transition: none; }
+}

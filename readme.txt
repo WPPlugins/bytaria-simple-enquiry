@@ -4,7 +4,7 @@ Tags: contact form, enquiry form, quote request, lightweight, shortcode
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Bytaria Simple Enquiry is a straightforward contact and enquiry form for WordPre
 * Receive messages at your chosen email address, with Reply-To set to the visitor's email address.
 * Use the built-in name, email, phone and message fields, plus an optional, relabelable text field between phone and message (Project location by default).
 * Add up to five extra single-line or long-text fields and choose which are required.
-* Customise default field labels and the public form's text, background, field and button colours.
+* Customise default field labels, maximum form width, alignment, responsive columns, field spacing and public-form appearance. Choose automatic, light, dark, custom or website-inherited styling.
 * Choose from 35 built-in public form languages, including Arabic and Hebrew with right-to-left layout support. Override the language per shortcode if needed.
 * Choose light, dark or system appearance for your own plugin settings page. This does not change the form on your website.
 
@@ -44,10 +44,21 @@ All features in this plugin are available without an account, licence key or pai
 == Frequently Asked Questions ==
 
 = Where do I configure the form? =
-Open Settings > Simple Enquiry. You can configure email delivery, public form language, colours, field labels and additional fields. Save changes before switching the administration appearance.
+Open Settings > Simple Enquiry. Save form changes before switching the administration appearance.
+
+= Why does the form look too wide or cramped? =
+Under Form layout, set width (240–1920 px or 10–100%), alignment and spacing (8–48 px). Default: centred, up to 800 px. Percentage widths retain a 240 px minimum when space permits. The form fits its container, switching to one column below 544 px of content width. Long-text fields span both columns. Browsers without container-query support use one column.
+
+= How does automatic appearance work? =
+Automatic uses a transparent background and follows recognised HTML or BODY theme switches (data-theme, data-color-scheme, light/dark classes or Bytaria's data-bsb-mode), otherwise system preference. For unsupported switches, choose a fixed preset or Inherit website styling. Inherit retains the layout but delegates control styling to the theme and browser. Status notices retain readable colours.
+
+= Can I use my own colours? =
+Choose Custom colours for eight palette values, including an optional transparent background. Existing non-default palettes migrate to Custom; original default palettes migrate to Automatic. Values are retained when switching modes. Check contrast on the website.
+
+Theme developers may override preset or custom colours through inherited CSS properties --bse-text, --bse-background, --bse-field-bg, --bse-field-text, --bse-border, --bse-button, --bse-button-text and --bse-focus. Status colours: --bse-success-bg, --bse-success-text, --bse-success-border, --bse-error-bg, --bse-error-text and --bse-error-border. Inherit mode uses theme input and button styles.
 
 = Can I use a different language from my WordPress website? =
-Yes. Choose a public form language in settings or specify a supported locale using the lang shortcode attribute. Custom labels remain the same across languages. English is the fallback for unsupported languages. The public form's language is independent of the WordPress administration language.
+Yes. Choose a public language in settings or use the lang shortcode attribute. Custom labels apply across languages. Unsupported languages fall back to English; the admin language is independent.
 
 = Can I rename or hide the project location field? =
 Yes. Under Field labels, enter any suitable label, such as Order number or Vehicle registration, and keep Show this field checked. Uncheck it to hide the field from all forms. Existing installations keep the field enabled by default. The location="no" shortcode attribute still hides it on individual forms. If a custom label is entered, it also appears in the enquiry email.
@@ -56,7 +67,7 @@ Yes. Under Field labels, enter any suitable label, such as Order number or Vehic
 Yes. Choose Light, Dark or System in the plugin header and select Save appearance. The preference is stored for your WordPress user account. System follows the browser's preferred colour scheme. Public form colours are controlled separately.
 
 = Why am I not receiving emails? =
-Check the recipient address and spam folder. The plugin uses WordPress wp_mail(); successful sending does not guarantee inbox delivery. Configure reliable outbound mail with your hosting provider or an SMTP or transactional email integration, then test again.
+Check the recipient and spam folder. WordPress wp_mail() success does not guarantee inbox delivery. Configure reliable outbound mail (SMTP or transactional email) and test again.
 
 = Why do my changes not appear on the website? =
 Clear your page cache, including any hosting or CDN cache. Ensure the WordPress admin-post.php endpoint is not cached or blocked by a firewall. Test the form as a logged-out visitor.
@@ -88,49 +99,27 @@ The plugin stores short-lived salted IP hashes and counts in WordPress transient
 
 The plugin stores form configuration in WordPress and the admin appearance preference in user metadata. It does not send telemetry to Bytaria or require an external account. Review your site's privacy notice, mail retention and hosting configuration as appropriate.
 
+== Screenshots ==
+
+1. Responsive two-column enquiry form in dark appearance, shown on the Bytaria website.
+2. The same enquiry form in light appearance.
+3. Dark administration interface with shortcode, language, email delivery and configurable form layout.
+4. Public form appearance settings with automatic styling and custom colour controls.
+5. Customisable field labels and up to five extra text or long-text fields.
+6. Light administration interface with shortcode, language, email delivery and configurable layout.
+7. Estonian-language enquiry form in use on the Teemantpuur website.
+8. Extended enquiry form in dark appearance, showing all five configurable extra fields with both text and long-text inputs.
+
 == Changelog ==
 
-= 1.1.0 =
-* Add Bytaria Fusion light, dark and system administration appearance modes.
-* Fix administration dropdown text and option contrast in dark mode.
-* Allow the existing project location field to be renamed or hidden globally; use its custom label in enquiry emails and omit disabled fields.
-* Store appearance separately for each administrator without changing public form styling.
-* Organise settings into clearer sections and improve accessible control labels.
-* Clarify installation, shortcode options, email troubleshooting and privacy information.
-* Reject non-string submission timestamps before numeric conversion.
+= 1.2.0 =
+* Add width, alignment, responsive column selection and field spacing controls.
+* Respond to actual form container width rather than viewport width.
+* Add automatic, light, dark, custom and website-inherited public form appearance modes.
+* Preserve existing custom palettes and introduce field text, button text, border and focus colour controls.
+* Improve control contrast, focus visibility and narrow-container sizing.
+* Complete the public-form connection-error translations in all supported languages, repair source translation catalogs, and regenerate the full translation template.
+* Reject malformed sender and recipient email addresses instead of silently rewriting them.
+* Rename the optional Project location setting to Customisable field without changing its public label or stored configuration.
 
-= 1.0.1 =
-* Improved WordPress.org compatibility, script loading and internal naming.
-* Updated translation-loading compatibility.
-
-
-= 1.0.0 =
-* Consolidated cached-page token refresh and uncached confirmation messages.
-* Restore entered values in the same browser tab after server-side errors.
-* Add localized rate-limit feedback and Unicode-aware length validation.
-* Include 35 frontend language options and five configurable additional fields.
-* Use a time-neutral translated rate-limit message in all supported frontend languages.
-* Improve defensive validation and avoid counting failed mail deliveries against the rate limit.
-
-
-= 0.2.3 =
-* Corrected frontend stylesheet URL generation.
-* Count only structurally valid enquiries toward the rate limit.
-* Aligned server-side field size limits with frontend constraints.
-* Added right-to-left direction support for Hebrew locales.
-
-
-= 0.2.2 =
-* Removed the Ideas and improvements section and non-working email suggestion button from plugin settings.
-
-
-= 0.2.0 =
-* Added Estonian, Arabic, Simplified Chinese and Traditional Chinese frontend language packs.
-* Added shortcode language override and English fallback.
-* Added editable labels, up to three custom fields and text/button hex colours.
-* Added improvement suggestion link to settings.
-* Fixed escaping of the privacy-policy link.
-
-
-= 0.1.0 =
-* Initial development release.
+See changelog.txt for the full release history.

@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Δυστυχώς, το αίτημά σας δεν στάλθηκε. Ελέγξτε τα πεδία και δοκιμάστε ξανά.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Τα στοιχεία σας θα χρησιμοποιηθούν για να απαντήσουμε στο αίτημά σας. Διαβάστε την %s.",
   "privacy policy": "πολιτική απορρήτου μας",
-  "Too many enquiries have been sent. Please try again later.": "Έχουν σταλεί πάρα πολλά αιτήματα. Δοκιμάστε ξανά αργότερα."
+  "Too many enquiries have been sent. Please try again later.": "Έχουν σταλεί πάρα πολλά αιτήματα. Δοκιμάστε ξανά αργότερα.",
+  "Unable to prepare the form. Please check your connection and try again.": "Δεν ήταν δυνατή η προετοιμασία της φόρμας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
 }

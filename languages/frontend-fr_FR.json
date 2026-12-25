@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Désolé, votre demande n’a pas pu être envoyée. Vérifiez les champs et réessayez.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Vos données seront utilisées pour répondre à votre demande. Consultez notre %s.",
   "privacy policy": "politique de confidentialité",
-  "Too many enquiries have been sent. Please try again later.": "Trop de demandes ont été envoyées. Veuillez réessayer plus tard."
+  "Too many enquiries have been sent. Please try again later.": "Trop de demandes ont été envoyées. Veuillez réessayer plus tard.",
+  "Unable to prepare the form. Please check your connection and try again.": "Impossible de préparer le formulaire. Veuillez vérifier votre connexion et réessayer."
 }

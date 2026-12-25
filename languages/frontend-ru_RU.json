@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "К сожалению, не удалось отправить запрос. Проверьте поля и попробуйте снова.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Мы используем ваши данные для ответа на запрос. Ознакомьтесь с нашей %s.",
   "privacy policy": "политикой конфиденциальности",
-  "Too many enquiries have been sent. Please try again later.": "Отправлено слишком много запросов. Попробуйте позже."
+  "Too many enquiries have been sent. Please try again later.": "Отправлено слишком много запросов. Попробуйте позже.",
+  "Unable to prepare the form. Please check your connection and try again.": "Не удалось подготовить форму. Проверьте подключение и повторите попытку."
 }

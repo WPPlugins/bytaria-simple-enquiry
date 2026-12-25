@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "发送失败，请检查填写内容后重试。",
   "Your details will be used to respond to your enquiry. Read our %s.": "我们将使用您提供的信息回复咨询。请阅读我们的%s。",
   "privacy policy": "隐私政策",
-  "Too many enquiries have been sent. Please try again later.": "提交的咨询过多。请稍后重试。"
+  "Too many enquiries have been sent. Please try again later.": "提交的咨询过多。请稍后重试。",
+  "Unable to prepare the form. Please check your connection and try again.": "无法准备表单。请检查您的网络连接，然后重试。"
 }

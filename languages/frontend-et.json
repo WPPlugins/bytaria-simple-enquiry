@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Päringu saatmine ebaõnnestus. Kontrollige välju ja proovige uuesti.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Kasutame teie andmeid päringule vastamiseks. Tutvuge meie %s.",
   "privacy policy": "privaatsuspoliitikaga",
-  "Too many enquiries have been sent. Please try again later.": "Saadetud on liiga palju päringuid. Palun proovige hiljem uuesti."
+  "Too many enquiries have been sent. Please try again later.": "Saadetud on liiga palju päringuid. Palun proovige hiljem uuesti.",
+  "Unable to prepare the form. Please check your connection and try again.": "Vormi ettevalmistamine ebaõnnestus. Palun kontrollige ühendust ja proovige uuesti."
 }

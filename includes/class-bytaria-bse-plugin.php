@@ -53,7 +53,108 @@ final class Bytaria_BSE_Plugin {
 			'frontend_language'      => 'site',
 			'location_enabled'       => true,
 		);
-		return wp_parse_args( (array) get_option( self::OPTION, array() ), $defaults );
+		$stored   = (array) get_option( self::OPTION, array() );
+		$settings = wp_parse_args( $stored, $defaults );
+		// Only installations with a genuinely customised legacy palette retain custom mode.
+		$legacy_custom = false;
+		foreach ( self::colour_defaults() as $key => $default ) {
+			$settings[ $key ] = self::safe_colour( $settings[ $key ] ?? $default, $default );
+			if ( in_array( $key, array( 'text_color', 'background_color', 'field_background_color', 'button_color' ), true ) && $settings[ $key ] !== $default ) {
+				$legacy_custom = true;
+			}
+		}
+		$layout               = self::layout_defaults();
+		$layout['form_style'] = $legacy_custom ? 'custom' : 'auto';
+		return array_merge( $settings, self::sanitize_layout( $stored, $layout ) );
+	}
+
+	/**
+	 * Default visual settings, also used to normalise existing installations.
+	 *
+	 * @return array Layout settings.
+	 */
+	private static function layout_defaults() {
+		return array(
+			'form_width'      => 800,
+			'form_width_unit' => 'px',
+			'form_alignment'  => 'center',
+			'form_columns'    => 'responsive',
+			'form_gap'        => 16,
+			'form_style'      => 'auto',
+		);
+	}
+
+	/**
+	 * Default custom palette.
+	 *
+	 * @return array Colour settings.
+	 */
+	private static function colour_defaults() {
+		return array(
+			'text_color'             => '#20272b',
+			'background_color'       => '',
+			'field_background_color' => '#ffffff',
+			'button_color'           => '#20272b',
+			'field_text_color'       => '#20272b',
+			'button_text_color'      => '#ffffff',
+			'field_border_color'     => '#718694',
+			'focus_color'            => '#287f91',
+		);
+	}
+
+	/**
+	 * Normalise a hex colour to six digits, rejecting other CSS values.
+	 *
+	 * @param mixed  $value Submitted colour.
+	 * @param string $fallback Valid default.
+	 * @return string Safe hex colour or transparent sentinel.
+	 */
+	private static function safe_colour( $value, $fallback ) {
+		$colour = is_string( $value ) ? sanitize_hex_color( $value ) : null;
+		if ( ! $colour ) {
+			return $fallback;
+		}
+		$colour = strtolower( $colour );
+		if ( 4 === strlen( $colour ) ) {
+			$colour = '#' . str_repeat( $colour[1], 2 ) . str_repeat( $colour[2], 2 ) . str_repeat( $colour[3], 2 );
+		}
+		return $colour;
+	}
+
+	/**
+	 * Validate layout settings on both read and save.
+	 *
+	 * @param array $input Input settings.
+	 * @param array $fallback Valid current settings or defaults.
+	 * @return array Safe layout settings.
+	 */
+	private static function sanitize_layout( $input, $fallback ) {
+		$result  = array();
+		$choices = array(
+			'form_width_unit' => array( 'px', '%' ),
+			'form_alignment'  => array( 'left', 'center', 'right' ),
+			'form_columns'    => array( 'single', 'responsive' ),
+			'form_style'      => array( 'auto', 'light', 'dark', 'custom', 'inherit' ),
+		);
+		foreach ( $choices as $key => $allowed ) {
+			$result[ $key ] = isset( $input[ $key ] ) && in_array( $input[ $key ], $allowed, true ) ? $input[ $key ] : $fallback[ $key ];
+		}
+		$width                = self::layout_integer( $input['form_width'] ?? null, $fallback['form_width'] );
+		$gap                  = self::layout_integer( $input['form_gap'] ?? null, $fallback['form_gap'] );
+		$result['form_width'] = '%' === $result['form_width_unit'] ? max( 10, min( 100, $width ) ) : max( 240, min( 1920, $width ) );
+		$result['form_gap']   = max( 8, min( 48, $gap ) );
+		return $result;
+	}
+
+	/**
+	 * Accept integer setting values only (including numeric form strings).
+	 *
+	 * @param mixed $value Submitted value.
+	 * @param int   $fallback Valid fallback.
+	 * @return int
+	 */
+	private static function layout_integer( $value, $fallback ) {
+		return is_int( $value ) || ( is_string( $value ) && preg_match( '/^[0-9]{1,6}$/D', $value ) ) ? (int) $value : $fallback;
 	}
 
 	/**
@@ -254,9 +355,10 @@ final class Bytaria_BSE_Plugin {
 		if ( ! is_array( $input ) ) {
 			return self::settings();
 		}
-		$current = self::settings();
-		$email   = sanitize_email( isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? $input['recipient'] : '' );
-		if ( ! is_email( $email ) ) {
+		$current       = self::settings();
+		$raw_recipient = isset( $input['recipient'] ) && is_string( $input['recipient'] ) ? trim( $input['recipient'], ' ' ) : '';
+		$email         = sanitize_email( $raw_recipient );
+		if ( $raw_recipient !== $email || ! is_email( $email ) ) {
 			add_settings_error( self::OPTION, 'bad_email', __( 'Enter a valid recipient email address.', 'bytaria-simple-enquiry' ) );
 			$email = $current['recipient'];
 		}
@@ -281,22 +383,22 @@ final class Bytaria_BSE_Plugin {
 				'required' => ! empty( $row['required'] ),
 			);
 		}
-		$text_color             = sanitize_hex_color( isset( $input['text_color'] ) && is_string( $input['text_color'] ) ? $input['text_color'] : '' );
-		$background_color       = sanitize_hex_color( isset( $input['background_color'] ) && is_string( $input['background_color'] ) ? $input['background_color'] : '' );
-		$field_background_color = sanitize_hex_color( isset( $input['field_background_color'] ) && is_string( $input['field_background_color'] ) ? $input['field_background_color'] : '' );
-		$button_color           = sanitize_hex_color( isset( $input['button_color'] ) && is_string( $input['button_color'] ) ? $input['button_color'] : '' );
+		$colours = array();
+		foreach ( self::colour_defaults() as $key => $default ) {
+			$colours[ $key ] = array_key_exists( $key, $input ) ? self::safe_colour( $input[ $key ], $default ) : $current[ $key ];
+		}
 
-		return array(
-			'recipient'              => $email,
-			'subject'                => '' !== $subject ? $subject : __( 'New website enquiry', 'bytaria-simple-enquiry' ),
-			'text_color'             => $text_color ? $text_color : '#20272b',
-			'background_color'       => $background_color ? $background_color : '',
-			'field_background_color' => $field_background_color ? $field_background_color : '#ffffff',
-			'button_color'           => $button_color ? $button_color : '#20272b',
-			'labels'                 => $labels,
-			'location_enabled'       => isset( $input['location_enabled'] ) && in_array( $input['location_enabled'], array( '0', '1', 0, 1, false, true ), true ) ? (bool) $input['location_enabled'] : (bool) $current['location_enabled'],
-			'extras'                 => $extras,
-			'frontend_language'      => isset( $input['frontend_language'] ) && is_string( $input['frontend_language'] ) && isset( self::supported_languages()[ $input['frontend_language'] ] ) ? $input['frontend_language'] : 'site',
+		return array_merge(
+			array(
+				'recipient'         => $email,
+				'subject'           => '' !== $subject ? $subject : __( 'New website enquiry', 'bytaria-simple-enquiry' ),
+				'labels'            => $labels,
+				'location_enabled'  => isset( $input['location_enabled'] ) && in_array( $input['location_enabled'], array( '0', '1', 0, 1, false, true ), true ) ? (bool) $input['location_enabled'] : (bool) $current['location_enabled'],
+				'extras'            => $extras,
+				'frontend_language' => isset( $input['frontend_language'] ) && is_string( $input['frontend_language'] ) && isset( self::supported_languages()[ $input['frontend_language'] ] ) ? $input['frontend_language'] : 'site',
+			),
+			$colours,
+			self::sanitize_layout( $input, $current )
 		);
 	}
 
@@ -393,17 +495,79 @@ final class Bytaria_BSE_Plugin {
 				<tr><th scope="row"><label for="bse-subject"><?php esc_html_e( 'Email subject', 'bytaria-simple-enquiry' ); ?></label></th>
 				<td><input class="regular-text" type="text" id="bse-subject" name="<?php echo esc_attr( self::OPTION ); ?>[subject]" value="<?php echo esc_attr( $s['subject'] ); ?>" maxlength="120"><p class="description"><?php esc_html_e( 'Subject used for incoming enquiry emails.', 'bytaria-simple-enquiry' ); ?></p></td></tr>
 			</table></section>
-			<section class="bytaria-bse-panel"><h2><?php esc_html_e( 'Public form appearance', 'bytaria-simple-enquiry' ); ?></h2><p><?php esc_html_e( 'These colours affect the form on your website, not the administration theme.', 'bytaria-simple-enquiry' ); ?></p><table class="form-table" role="presentation">
-				<tr><th scope="row"><?php esc_html_e( 'Form text colour', 'bytaria-simple-enquiry' ); ?></th><td><input type="color" value="<?php echo esc_attr( $s['text_color'] ); ?>" aria-label="<?php echo esc_attr__( 'Form text colour picker', 'bytaria-simple-enquiry' ); ?>" data-bytaria-bse-target="bse-text-value"> <input id="bse-text-value" aria-label="<?php echo esc_attr__( 'Form text colour', 'bytaria-simple-enquiry' ); ?>" type="text" class="regular-text bytaria-bse-hex" maxlength="7" inputmode="text" spellcheck="false" pattern="#[0-9a-fA-F]{6}" name="<?php echo esc_attr( self::OPTION ); ?>[text_color]" value="<?php echo esc_attr( $s['text_color'] ); ?>" placeholder="#20272b"></td></tr>
-				<tr><th scope="row"><?php esc_html_e( 'Form background colour', 'bytaria-simple-enquiry' ); ?></th><td><input type="color" id="bse-bg-picker" value="<?php echo esc_attr( $s['background_color'] ? $s['background_color'] : '#ffffff' ); ?>" aria-label="<?php echo esc_attr__( 'Form background colour picker', 'bytaria-simple-enquiry' ); ?>" data-bytaria-bse-target="bse-bg-value"> <input id="bse-bg-value" aria-label="<?php echo esc_attr__( 'Form background colour', 'bytaria-simple-enquiry' ); ?>" type="text" maxlength="7" pattern="#[0-9a-fA-F]{6}" name="<?php echo esc_attr( self::OPTION ); ?>[background_color]" value="<?php echo esc_attr( $s['background_color'] ); ?>" placeholder="<?php echo esc_attr__( 'Transparent (leave empty)', 'bytaria-simple-enquiry' ); ?>"> <span class="description"><?php esc_html_e( 'Leave empty for transparent.', 'bytaria-simple-enquiry' ); ?></span></td></tr>
-				<tr><th scope="row"><?php esc_html_e( 'Field background colour', 'bytaria-simple-enquiry' ); ?></th><td><input type="color" value="<?php echo esc_attr( $s['field_background_color'] ); ?>" aria-label="<?php echo esc_attr__( 'Field background colour picker', 'bytaria-simple-enquiry' ); ?>" data-bytaria-bse-target="bse-field-bg-value"> <input id="bse-field-bg-value" aria-label="<?php echo esc_attr__( 'Field background colour', 'bytaria-simple-enquiry' ); ?>" type="text" maxlength="7" pattern="#[0-9a-fA-F]{6}" name="<?php echo esc_attr( self::OPTION ); ?>[field_background_color]" value="<?php echo esc_attr( $s['field_background_color'] ); ?>"></td></tr>
-				<tr><th scope="row"><?php esc_html_e( 'Button background colour', 'bytaria-simple-enquiry' ); ?></th><td><input type="text" class="regular-text bytaria-bse-hex" maxlength="7" inputmode="text" spellcheck="false" pattern="#[0-9a-fA-F]{6}" aria-label="<?php echo esc_attr__( 'Button background colour', 'bytaria-simple-enquiry' ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>[button_color]" value="<?php echo esc_attr( $s['button_color'] ); ?>" placeholder="#20272b"></td></tr>
-			</table></section>
+			<section class="bytaria-bse-panel">
+				<h2><?php esc_html_e( 'Form layout', 'bytaria-simple-enquiry' ); ?></h2>
+				<p><?php esc_html_e( 'Control the maximum width, alignment and spacing of your public form. The form never exceeds its available container width.', 'bytaria-simple-enquiry' ); ?></p>
+				<table class="form-table" role="presentation">
+					<tr><th scope="row"><label for="bse-form-width"><?php esc_html_e( 'Maximum form width', 'bytaria-simple-enquiry' ); ?></label></th>
+						<td><input type="number" id="bse-form-width" name="<?php echo esc_attr( self::OPTION ); ?>[form_width]" value="<?php echo esc_attr( $s['form_width'] ); ?>" min="10" max="1920" step="1" required>
+						<select id="bse-form-width-unit" aria-label="<?php esc_attr_e( 'Width unit', 'bytaria-simple-enquiry' ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>[form_width_unit]">
+							<option value="px" <?php selected( $s['form_width_unit'], 'px' ); ?>>px</option>
+							<option value="%" <?php selected( $s['form_width_unit'], '%' ); ?>>%</option>
+						</select>
+						<p class="description"><?php esc_html_e( '240–1920 pixels or 10–100 percent of the available width. A value of 100% fills the containing block. Percentage widths retain at least 240 pixels when space permits.', 'bytaria-simple-enquiry' ); ?></p></td></tr>
+					<tr><th scope="row"><label for="bse-form-alignment"><?php esc_html_e( 'Form alignment', 'bytaria-simple-enquiry' ); ?></label></th>
+						<td><select id="bse-form-alignment" name="<?php echo esc_attr( self::OPTION ); ?>[form_alignment]">
+							<option value="left" <?php selected( $s['form_alignment'], 'left' ); ?>><?php esc_html_e( 'Left', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="center" <?php selected( $s['form_alignment'], 'center' ); ?>><?php esc_html_e( 'Centre', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="right" <?php selected( $s['form_alignment'], 'right' ); ?>><?php esc_html_e( 'Right', 'bytaria-simple-enquiry' ); ?></option>
+						</select></td></tr>
+					<tr><th scope="row"><label for="bse-form-columns"><?php esc_html_e( 'Field layout', 'bytaria-simple-enquiry' ); ?></label></th>
+						<td><select id="bse-form-columns" name="<?php echo esc_attr( self::OPTION ); ?>[form_columns]">
+							<option value="responsive" <?php selected( $s['form_columns'], 'responsive' ); ?>><?php esc_html_e( 'Responsive two columns', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="single" <?php selected( $s['form_columns'], 'single' ); ?>><?php esc_html_e( 'Single column', 'bytaria-simple-enquiry' ); ?></option>
+						</select>
+						<p class="description"><?php esc_html_e( 'Responsive mode automatically stacks fields in containers below 544 pixels. Long-text fields always span the full width.', 'bytaria-simple-enquiry' ); ?></p></td></tr>
+					<tr><th scope="row"><label for="bse-form-gap"><?php esc_html_e( 'Field spacing', 'bytaria-simple-enquiry' ); ?></label></th>
+						<td><input type="number" id="bse-form-gap" name="<?php echo esc_attr( self::OPTION ); ?>[form_gap]" value="<?php echo esc_attr( $s['form_gap'] ); ?>" min="8" max="48" step="1" required> px
+						<p class="description"><?php esc_html_e( 'Space between fields, from 8 to 48 pixels.', 'bytaria-simple-enquiry' ); ?></p></td></tr>
+				</table>
+			</section>
+			<section class="bytaria-bse-panel">
+				<h2><?php esc_html_e( 'Public form appearance', 'bytaria-simple-enquiry' ); ?></h2>
+				<p><?php esc_html_e( 'Your public form appearance is separate from the administration theme.', 'bytaria-simple-enquiry' ); ?></p>
+				<table class="form-table" role="presentation">
+					<tr><th scope="row"><label for="bse-form-style"><?php esc_html_e( 'Appearance mode', 'bytaria-simple-enquiry' ); ?></label></th>
+						<td><select id="bse-form-style" name="<?php echo esc_attr( self::OPTION ); ?>[form_style]">
+							<option value="auto" <?php selected( $s['form_style'], 'auto' ); ?>><?php esc_html_e( 'Automatic (website or system)', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="light" <?php selected( $s['form_style'], 'light' ); ?>><?php esc_html_e( 'Light preset', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="dark" <?php selected( $s['form_style'], 'dark' ); ?>><?php esc_html_e( 'Dark preset', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="custom" <?php selected( $s['form_style'], 'custom' ); ?>><?php esc_html_e( 'Custom colours', 'bytaria-simple-enquiry' ); ?></option>
+							<option value="inherit" <?php selected( $s['form_style'], 'inherit' ); ?>><?php esc_html_e( 'Inherit website styling', 'bytaria-simple-enquiry' ); ?></option>
+						</select>
+						<p class="description"><?php esc_html_e( 'Automatic follows supported website theme switches, otherwise the visitor’s system preference. Inherit leaves visual styling to the website and retains the form layout.', 'bytaria-simple-enquiry' ); ?></p></td></tr>
+				</table>
+				<h3><?php esc_html_e( 'Custom palette', 'bytaria-simple-enquiry' ); ?></h3>
+				<p><?php esc_html_e( 'These values apply in Custom colours mode only. They are saved even when another mode is selected. Check text contrast against the selected backgrounds.', 'bytaria-simple-enquiry' ); ?></p>
+				<table class="form-table" role="presentation">
+				<?php
+				$colour_labels = array(
+					'text_color'             => __( 'Form text colour', 'bytaria-simple-enquiry' ),
+					'background_color'       => __( 'Form background colour', 'bytaria-simple-enquiry' ),
+					'field_background_color' => __( 'Field background colour', 'bytaria-simple-enquiry' ),
+					'field_text_color'       => __( 'Field text colour', 'bytaria-simple-enquiry' ),
+					'field_border_color'     => __( 'Field border colour', 'bytaria-simple-enquiry' ),
+					'button_color'           => __( 'Button background colour', 'bytaria-simple-enquiry' ),
+					'button_text_color'      => __( 'Button text colour', 'bytaria-simple-enquiry' ),
+					'focus_color'            => __( 'Focus outline colour', 'bytaria-simple-enquiry' ),
+				);
+				foreach ( $colour_labels as $key => $label ) :
+					$colour_id = 'bse-colour-' . $key;
+					?>
+					<tr><th scope="row"><label for="<?php echo esc_attr( $colour_id ); ?>"><?php echo esc_html( $label ); ?></label></th>
+						<td><input type="color" value="<?php echo esc_attr( $s[ $key ] ? $s[ $key ] : '#ffffff' ); ?>" aria-label="<?php echo esc_attr( $label ); ?>" data-bytaria-bse-target="<?php echo esc_attr( $colour_id ); ?>">
+						<input type="text" id="<?php echo esc_attr( $colour_id ); ?>" class="bytaria-bse-hex" maxlength="7" spellcheck="false" pattern="#[0-9a-fA-F]{6}" name="<?php echo esc_attr( self::OPTION ); ?>[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $s[ $key ] ); ?>" placeholder="<?php echo esc_attr( self::colour_defaults()[ $key ] ); ?>">
+						<?php if ( 'background_color' === $key ) : ?>
+							<span class="description"><?php esc_html_e( 'Leave empty for transparent.', 'bytaria-simple-enquiry' ); ?></span>
+						<?php endif; ?></td></tr>
+				<?php endforeach; ?>
+				</table>
+			</section>
 			<section class="bytaria-bse-panel"><h2><?php esc_html_e( 'Field labels', 'bytaria-simple-enquiry' ); ?></h2>
 			<p><?php esc_html_e( 'Leave blank to use the translated default. Custom labels are shared across languages.', 'bytaria-simple-enquiry' ); ?></p>
 			<table class="form-table" role="presentation">
 			<?php foreach ( self::label_defaults() as $key => $default ) : ?>
-				<tr><th scope="row"><label for="bse-label-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $default ); ?></label></th><td><input class="regular-text" id="bse-label-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>[labels][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $s['labels'][ $key ] ?? '' ); ?>" placeholder="<?php echo esc_attr( $default ); ?>">
+				<tr><th scope="row"><label for="bse-label-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'location' === $key ? __( 'Customisable field', 'bytaria-simple-enquiry' ) : $default ); ?></label></th><td><input class="regular-text" id="bse-label-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( self::OPTION ); ?>[labels][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $s['labels'][ $key ] ?? '' ); ?>" placeholder="<?php echo esc_attr( $default ); ?>">
 				<?php if ( 'location' === $key ) : ?>
 					<input type="hidden" name="<?php echo esc_attr( self::OPTION ); ?>[location_enabled]" value="0">
 					<label class="bytaria-bse-field-toggle"><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[location_enabled]" value="1" <?php checked( ! empty( $s['location_enabled'] ) ); ?>> <?php esc_html_e( 'Show this field', 'bytaria-simple-enquiry' ); ?></label>
@@ -520,13 +684,25 @@ final class Bytaria_BSE_Plugin {
 			$url = home_url( '/' );
 		}
 		// Result notices are resolved via an uncached endpoint in JavaScript.
-		$colors = '--bse-text:' . $settings['text_color'] . ';--bse-button:' . $settings['button_color'] . ';--bse-field-bg:' . $settings['field_background_color'] . ';';
-		if ( $settings['background_color'] ) {
-			$colors .= '--bse-background:' . $settings['background_color'] . ';';
+		$style = '--bse-layout-width:' . $settings['form_width'] . $settings['form_width_unit'] . ';--bse-layout-gap:' . $settings['form_gap'] . 'px;';
+		if ( 'custom' === $settings['form_style'] ) {
+			$colour_properties = array(
+				'text_color'             => 'text',
+				'background_color'       => 'background',
+				'field_background_color' => 'field-bg',
+				'field_text_color'       => 'field-text',
+				'field_border_color'     => 'border',
+				'button_color'           => 'button',
+				'button_text_color'      => 'button-text',
+				'focus_color'            => 'focus',
+			);
+			foreach ( $colour_properties as $key => $property ) {
+				$style .= '--bse-config-' . $property . ':' . ( $settings[ $key ] ? $settings[ $key ] : 'transparent' ) . ';';
+			}
 		}
 		ob_start();
 		?>
-		<div class="bse-form-wrap" style="<?php echo esc_attr( $colors ); ?>" id="<?php echo esc_attr( $id ); ?>" dir="<?php echo in_array( substr( $locale, 0, 2 ), array( 'ar', 'he', 'fa', 'ur' ), true ) ? 'rtl' : 'ltr'; ?>">
+		<div class="bse-form-wrap" data-bse-style="<?php echo esc_attr( $settings['form_style'] ); ?>" data-bse-alignment="<?php echo esc_attr( $settings['form_alignment'] ); ?>" data-bse-columns="<?php echo esc_attr( $settings['form_columns'] ); ?>" style="<?php echo esc_attr( $style ); ?>" id="<?php echo esc_attr( $id ); ?>" dir="<?php echo in_array( substr( $locale, 0, 2 ), array( 'ar', 'he', 'fa', 'ur' ), true ) ? 'rtl' : 'ltr'; ?>">
 			<?php
 			if ( $atts['title'] ) :
 				?>
@@ -633,14 +809,17 @@ final class Bytaria_BSE_Plugin {
 			self::respond( 'rate_limited', $return );
 		}
 
-		$name         = isset( $_POST['bse_name'] ) && is_string( $_POST['bse_name'] ) ? sanitize_text_field( wp_unslash( $_POST['bse_name'] ) ) : '';
-		$email        = isset( $_POST['bse_email'] ) && is_string( $_POST['bse_email'] ) ? sanitize_email( wp_unslash( $_POST['bse_email'] ) ) : '';
+		$name = isset( $_POST['bse_name'] ) && is_string( $_POST['bse_name'] ) ? sanitize_text_field( wp_unslash( $_POST['bse_name'] ) ) : '';
+		// Compare the raw address with its sanitized form rather than silently accepting a rewritten address.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The address is sanitized and compared immediately below, before any use.
+		$raw_email    = isset( $_POST['bse_email'] ) && is_string( $_POST['bse_email'] ) ? trim( wp_unslash( $_POST['bse_email'] ), ' ' ) : '';
+		$email        = sanitize_email( $raw_email );
 		$phone        = isset( $_POST['bse_phone'] ) && is_string( $_POST['bse_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['bse_phone'] ) ) : '';
 		$s            = self::settings();
 		$has_location = ! empty( $s['location_enabled'] ) && isset( $_POST['bse_location'] ) && is_string( $_POST['bse_location'] );
 		$location     = $has_location ? sanitize_text_field( wp_unslash( $_POST['bse_location'] ) ) : '';
 		$message      = isset( $_POST['bse_message'] ) && is_string( $_POST['bse_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['bse_message'] ) ) : '';
-		if ( ! $name || ! is_email( $email ) || ! $message || self::length_chars( $name ) > 120 || self::length_chars( $email ) > 190 || self::length_chars( $phone ) > 60 || self::length_chars( $location ) > 190 || self::length_chars( $message ) > 5000 ) {
+		if ( ! $name || $raw_email !== $email || ! is_email( $email ) || ! $message || self::length_chars( $name ) > 120 || self::length_chars( $email ) > 190 || self::length_chars( $phone ) > 60 || self::length_chars( $location ) > 190 || self::length_chars( $message ) > 5000 ) {
 			self::respond( 'error', $return );
 		}
 		if ( ! is_email( $s['recipient'] ) ) {

@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Poptávku se nepodařilo odeslat. Zkontrolujte pole a zkuste to znovu.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Vaše údaje použijeme k odpovědi na poptávku. Přečtěte si naše %s.",
   "privacy policy": "zásady ochrany osobních údajů",
-  "Too many enquiries have been sent. Please try again later.": "Bylo odesláno příliš mnoho dotazů. Zkuste to znovu později."
+  "Too many enquiries have been sent. Please try again later.": "Bylo odesláno příliš mnoho dotazů. Zkuste to znovu později.",
+  "Unable to prepare the form. Please check your connection and try again.": "Formulář se nepodařilo připravit. Zkontrolujte připojení a zkuste to znovu."
 }

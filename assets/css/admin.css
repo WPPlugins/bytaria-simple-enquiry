@@ -170,3 +170,8 @@
     margin-inline-start: 10px;
     margin-block: 6px;
 }
+
+/* Width and spacing inputs remain compact on desktop and narrow admin screens. */
+.bytaria-bse-admin #bse-form-width,
+.bytaria-bse-admin #bse-form-gap { width: 7em; max-width: 100%; }
+.bytaria-bse-admin #bse-form-width-unit { width: auto; min-width: 4em; }

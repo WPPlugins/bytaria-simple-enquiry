@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "На жаль, не вдалося надіслати запит. Перевірте поля та спробуйте ще раз.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Ми використаємо ваші дані, щоб відповісти на запит. Ознайомтеся з нашою %s.",
   "privacy policy": "політикою конфіденційності",
-  "Too many enquiries have been sent. Please try again later.": "Надіслано забагато запитів. Спробуйте ще раз пізніше."
+  "Too many enquiries have been sent. Please try again later.": "Надіслано забагато запитів. Спробуйте ще раз пізніше.",
+  "Unable to prepare the form. Please check your connection and try again.": "Не вдалося підготувати форму. Перевірте з’єднання та спробуйте ще раз."
 }

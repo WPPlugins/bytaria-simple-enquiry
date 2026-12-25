@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Üzgünüz, talebiniz gönderilemedi. Alanları kontrol edip tekrar deneyin.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Bilgileriniz talebinize yanıt vermek için kullanılacaktır. %s metnimizi okuyun.",
   "privacy policy": "gizlilik politikası",
-  "Too many enquiries have been sent. Please try again later.": "Çok fazla talep gönderildi. Lütfen daha sonra tekrar deneyin."
+  "Too many enquiries have been sent. Please try again later.": "Çok fazla talep gönderildi. Lütfen daha sonra tekrar deneyin.",
+  "Unable to prepare the form. Please check your connection and try again.": "Form hazırlanamadı. Lütfen bağlantınızı kontrol edin ve tekrar deneyin."
 }

@@ -1,0 +1,56 @@
+Bytaria Simple Enquiry — Full changelog
+
+= 1.2.0 =
+* Add width, alignment, responsive column selection and field spacing controls.
+* Respond to actual form container width rather than viewport width.
+* Add automatic, light, dark, custom and website-inherited public form appearance modes.
+* Preserve existing custom palettes and introduce field text, button text, border and focus colour controls.
+* Improve control contrast, focus visibility and narrow-container sizing.
+* Complete the public-form connection-error translations in all supported languages, repair source translation catalogs, and regenerate the full translation template.
+* Reject malformed sender and recipient email addresses instead of silently rewriting them.
+* Rename the optional Project location setting to Customisable field without changing its public label or stored configuration.
+
+= 1.1.0 =
+* Add Bytaria Fusion light, dark and system administration appearance modes.
+* Fix administration dropdown text and option contrast in dark mode.
+* Allow the existing project location field to be renamed or hidden globally; use its custom label in enquiry emails and omit disabled fields.
+* Store appearance separately for each administrator without changing public form styling.
+* Organise settings into clearer sections and improve accessible control labels.
+* Clarify installation, shortcode options, email troubleshooting and privacy information.
+* Reject non-string submission timestamps before numeric conversion.
+
+= 1.0.1 =
+* Improved WordPress.org compatibility, script loading and internal naming.
+* Updated translation-loading compatibility.
+
+
+= 1.0.0 =
+* Consolidated cached-page token refresh and uncached confirmation messages.
+* Restore entered values in the same browser tab after server-side errors.
+* Add localized rate-limit feedback and Unicode-aware length validation.
+* Include 35 frontend language options and five configurable additional fields.
+* Use a time-neutral translated rate-limit message in all supported frontend languages.
+* Improve defensive validation and avoid counting failed mail deliveries against the rate limit.
+
+
+= 0.2.3 =
+* Corrected frontend stylesheet URL generation.
+* Count only structurally valid enquiries toward the rate limit.
+* Aligned server-side field size limits with frontend constraints.
+* Added right-to-left direction support for Hebrew locales.
+
+
+= 0.2.2 =
+* Removed the Ideas and improvements section and non-working email suggestion button from plugin settings.
+
+
+= 0.2.0 =
+* Added Estonian, Arabic, Simplified Chinese and Traditional Chinese frontend language packs.
+* Added shortcode language override and English fallback.
+* Added editable labels, up to three custom fields and text/button hex colours.
+* Added improvement suggestion link to settings.
+* Fixed escaping of the privacy-policy link.
+
+
+= 0.1.0 =
+* Initial development release.

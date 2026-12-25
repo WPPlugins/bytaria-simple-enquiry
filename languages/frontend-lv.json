@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Diemžēl pieprasījumu neizdevās nosūtīt. Pārbaudiet laukus un mēģiniet vēlreiz.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Jūsu dati tiks izmantoti, lai atbildētu uz pieprasījumu. Izlasiet mūsu %s.",
   "privacy policy": "privātuma politiku",
-  "Too many enquiries have been sent. Please try again later.": "Nosūtīts pārāk daudz pieprasījumu. Mēģiniet vēlreiz vēlāk."
+  "Too many enquiries have been sent. Please try again later.": "Nosūtīts pārāk daudz pieprasījumu. Mēģiniet vēlreiz vēlāk.",
+  "Unable to prepare the form. Please check your connection and try again.": "Neizdevās sagatavot veidlapu. Lūdzu, pārbaudiet savienojumu un mēģiniet vēlreiz."
 }

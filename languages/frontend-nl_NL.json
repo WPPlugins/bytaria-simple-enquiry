@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Uw aanvraag kon niet worden verzonden. Controleer de velden en probeer het opnieuw.",
   "Your details will be used to respond to your enquiry. Read our %s.": "We gebruiken uw gegevens om uw aanvraag te beantwoorden. Lees ons %s.",
   "privacy policy": "privacybeleid",
-  "Too many enquiries have been sent. Please try again later.": "Er zijn te veel aanvragen verzonden. Probeer het later opnieuw."
+  "Too many enquiries have been sent. Please try again later.": "Er zijn te veel aanvragen verzonden. Probeer het later opnieuw.",
+  "Unable to prepare the form. Please check your connection and try again.": "Het formulier kon niet worden voorbereid. Controleer je verbinding en probeer het opnieuw."
 }

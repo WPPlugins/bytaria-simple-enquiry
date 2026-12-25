@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Kyselyä ei voitu lähettää. Tarkista kentät ja yritä uudelleen.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Tietojasi käytetään kyselyysi vastaamiseen. Lue %s.",
   "privacy policy": "tietosuojakäytäntömme",
-  "Too many enquiries have been sent. Please try again later.": "Liian monta yhteydenottoa on lähetetty. Yritä myöhemmin uudelleen."
+  "Too many enquiries have been sent. Please try again later.": "Liian monta yhteydenottoa on lähetetty. Yritä myöhemmin uudelleen.",
+  "Unable to prepare the form. Please check your connection and try again.": "Lomaketta ei voitu valmistella. Tarkista yhteytesi ja yritä uudelleen."
 }

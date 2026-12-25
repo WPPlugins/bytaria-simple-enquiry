@@ -9,5 +9,6 @@
   "Sorry, your enquiry could not be sent. Please check the fields and try again.": "Съжаляваме, запитването не можа да бъде изпратено. Проверете полетата и опитайте отново.",
   "Your details will be used to respond to your enquiry. Read our %s.": "Данните ви ще се използват за отговор на запитването. Прочетете нашата %s.",
   "privacy policy": "политика за поверителност",
-  "Too many enquiries have been sent. Please try again later.": "Изпратени са твърде много запитвания. Опитайте отново по-късно."
+  "Too many enquiries have been sent. Please try again later.": "Изпратени са твърде много запитвания. Опитайте отново по-късно.",
+  "Unable to prepare the form. Please check your connection and try again.": "Формулярът не можа да бъде подготвен. Моля, проверете връзката си и опитайте отново."
 }
